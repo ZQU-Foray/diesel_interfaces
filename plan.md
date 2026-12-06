@@ -18,7 +18,9 @@
       时间，必须有握手/授时机制。这属链路层，待与电控组确认
 - [x] 视觉前后端契约（`protocol/vision.yaml` + `scripts/gen_vision.py`）：`Observation`/`ObservationArray`/
       `TrackedTarget`/`WorldSnapshot`/`GimbalCommand`，C++ 固定容量 32 观测 / 8 轨迹，
-      `msg/` 与字段表同源生成，CI `gen-check` 校验生成物一致（2026-11-14，草案 v0.1.0）
+      `msg/` 与字段表同源生成，CI `gen-check` 校验生成物一致（2026-11-14，草案 v0.1.0；
+      2026-12-06 冻结 v1.0.0——34 个字段逐条补齐语义 / 单位 / 取值范围 / 缺失表示，
+      生成器对缺 `doc` 或整型缺 `unit` 直接报错）
 - [ ] 冻结 `WorldSnapshot` 字段清单（A–F 分区）
 - [ ] 冻结 `ActionMask` / `Decision` 定义
 - [ ] 起草机间态势协议（字段 / 单位 / TTL / 置信度 / 版本协商）
