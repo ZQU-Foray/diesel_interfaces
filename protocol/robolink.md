@@ -349,9 +349,13 @@ READY ──首次有效控制或状态帧收发──▶ ACTIVE
 
 ## 9. 实现与验证状态（登记用）
 
+本表只登记**有据可查**的状态。「已达成」必须能指向仓库内的证据；§8 的指标是**验收目标**，
+未达成的不写进「已达成」，也不得用目标反推记录。最近一次核对：2026-12-06。
+
 | 端 | 状态 |
 | --- | --- |
-| MCU 协议栈（帧/槽位/消息/交付邮箱） | 已实现于 `controller_code/Libraries/Protocol/robolink/`，含 v0.2 的 GIMBAL_ATTITUDE；主机测试全绿，黄金帧由独立 Python 生成器产出，CRC 与 zlib 逐位一致 |
-| MCU 链路任务（CDC 消费者/HELLO/心跳/控制快照/姿态反馈） | 阶段 0b/1 已实现，握手、拔线重连、30 分钟浸泡板级通过（2026-10-23）；阶段 2 控制快照与 v0.2 改动主机测试全绿，板级验收待做 |
-| PC 侧实现 | `diesel_platform` 分支 `feat/usb-cdc` 有候选编解码（v0.1 口径，云台角按 deg）；改用 rad 与 GIMBAL_ATTITUDE 解码见分支 `feat/robolink-v0.2` |
-| 双端上线 | 从未上线，无兼容性负担 |
+| MCU 协议栈（帧/槽位/消息/交付邮箱） | 已实现于 `foray_mcu/src/middleware/robolink/`（`wire.*` 帧层、`messages.*` 编解码、`session.*` 会话；子仓路径 `src/middleware/robolink`），含 v0.2 的 GIMBAL_ATTITUDE。宿主测试 `robolink_wire` / `robolink_messages` / `robolink_session` 对照 37 个标准帧逐字节全绿；标准帧由只照本文写成的独立 Python 生成器产出（`foray_mcu/tool/robolink/make_golden.py`），CRC 与 `zlib.crc32` 逐位一致 |
+| MCU 链路任务（CDC 消费者/HELLO/心跳/控制快照/姿态反馈） | 已实现并通过**板级联调**（固件 `link_dm_mc02`）。上板实测（2026-11-03，PC 侧用 `link_probe.py` 扮演上位机）：10 s 只收一轮 9968 帧、60 s 带控制快照并拔线重连一轮 59811 帧，两轮姿态分别为 996 Hz / 995.9 Hz（无效 0），状态 200 Hz，样本在 MCU 内停留中位 42 / 52 µs、最大 92 / 112 µs；拔线重连（关串口 1 s 再打开）后重新握手完成。**注意**：60 s 轮 `tx_busy_drop` 为 1332（约 2%），未达 §8「30 min 浸泡 tx_busy_drop = 0」的目标——30 min 浸泡**尚未做**，是待补项；上板也暴露两处未修：`safety_state` 恒为 0（快照只记账不执行）、`timestamp_us` 为 u32 且发生提前回绕，与 §4.7 / §1.1 不一致 |
+| PC 侧实现 | 已迁入 `diesel_platform`（`dev`；即原 `foray_platform`，对账记录里的名称是迁移前的旧名）`src/diesel_platform_core/{include/diesel/platform/link,src/link}/`：`robolink_codec`（含 GIMBAL_ATTITUDE，角度为 rad）、`robolink_frame` / `robolink_frame_parser`、`robolink_byte_channel`、`robolink_host_link`（HELLO 握手 / 心跳 / 500 ms 超时断开与重开）、`usb_cdc_port`。已与 MCU 板级联调（20 s 不断链）；该仓当前**没有装配根**，未接入实际控制路径。原候选分支 `feat/usb-cdc` / `feat/robolink-v0.2` 已删除（远程 404），其代码已合入 `diesel_platform` `dev` |
+| 双端上线 | 从未上线，无兼容性负担（仅宿主联调与板级联调，未进入比赛控制路径） |
+| 未达成的验收项 | §8 的 30 min 浸泡、控制端到端时延（中位 ≤ 3 ms / p99 ≤ 10 ms）、20 Hz × 512 B 长帧叠加、高负载 p99 ≤ 15 ms、MCU 资源上限目前均无实测记录，属**待做**；§8 全表仍是目标值 |
