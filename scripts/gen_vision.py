@@ -52,6 +52,14 @@ SCALARS = {
 
 ROS_INCLUDE = {"time": "builtin_interfaces/msg/time.hpp"}
 
+# 含物理量或计数值的类型：unit 必填（README「接口字段必须写清」）。
+# 枚举 / bool / string / time 没有单位，unit 写了才是错——单位列在字段表里给 "—"。
+UNIT_REQUIRED = {"float32", "uint8", "int8", "uint16", "int16"}
+
+# 无量纲量的单位约定：用 "1" 而不是留空（REP-103 的写法），
+# 留空只表示「这个类型没有单位」。
+DIMENSIONLESS = "1"
+
 
 def snake(name: str) -> str:
     """CamelCase → snake_case（生成的函数名与前端命名保持一致）。"""
@@ -108,6 +116,9 @@ def load_spec(path=SPEC):
             if field["name"] in seen:
                 raise ValueError(f"{message['name']} 字段重复: {field['name']}")
             seen.add(field["name"])
+            if not field.get("doc"):
+                # README 硬要求：每个字段都要写语义。没有 doc 的字段到不了人读文档。
+                raise ValueError(f"{message['name']}.{field['name']} 缺 doc（语义）")
             base, _size = parse_type(field["type"])
             if (
                 base not in SCALARS
@@ -126,6 +137,17 @@ def load_spec(path=SPEC):
                     raise ValueError(
                         f"{message['name']}.{field['name']} 的 cap 未在 caps 中定义"
                     )
+            if base in UNIT_REQUIRED:
+                if "unit" not in field:
+                    raise ValueError(
+                        f"{message['name']}.{field['name']}（{field['type']}）缺 unit；"
+                        f'无量纲量写 "{DIMENSIONLESS}"'
+                    )
+            elif "unit" in field:
+                raise ValueError(
+                    f"{message['name']}.{field['name']}（{field['type']}）没有单位，"
+                    "禁止写 unit——留空本身就表示「无单位」"
+                )
     return spec
 
 
@@ -276,11 +298,18 @@ def cpp_header(spec):
 
 
 def ros_message(spec, message):
+    """ROS 2 .msg 文本。
+
+    doc 会逐字进注释；单位与坐标系都在 doc 里写清了（unit 列另外单独补一行），
+    不在 .msg 里造自定义字段——.msg 是下游 `rosidl` 的输入，多一个字段就是多一个 ABI。
+    """
     lines = [banner("#"), f"# {message['doc']}", ""]
     for field in message["fields"]:
         _decl, _extra, ros = cpp_field(field, spec)
         if field.get("doc"):
             lines.append(f"# {field['doc']}")
+        if field.get("unit"):
+            lines.append(f"# 单位: {field['unit']}")
         lines.append(ros)
     lines.append("")
     return "\n".join(lines)

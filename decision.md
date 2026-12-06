@@ -80,3 +80,56 @@ C++ 侧用 `std::vector`（违反 1–10 ms 硬实时预算）；本批同时建
 
 **Source**: `diesel_vision_frontend` I5 的 `Observation`/`TargetClass`，`diesel_vision_backend`
 的 `AimPipelineResult`/`WorldAimResult`。
+
+---
+
+## Decision
+
+Date: 2026-12-06
+
+Context: 视觉前后端契约自 2026-11-14 以 `v0.1.0 · draft` 落地后，前后端两仓都开始按它写代码，
+下游（`diesel_decision`、装配根）也要拿它做接口对表。草案状态下字段可自由增减，这个权利一旦被
+下游用上就变成事实上的不兼容改动。同时 README 的硬要求「每个字段都要写语义 / 单位 / 坐标系 /
+取值范围 / 缺失时如何表示」并未真正满足：`stamp` / `frame_id` / `corners` / `confidence` 等
+12 个字段的 doc 缺失或只写了半个语义，`armor_id` / `id` / `missed_frames` 等整型字段没有单位
+（无量纲还是有量分不清），未解算位姿原先「填 0」的规定与合法真值 0（光学系原点、静止、
+完美解算）不可区分。
+
+Decision: 把视觉契约从 `draft` 冻结为 **`frozen` 1.0.0**，冻结内容为 5 个消息、34 个字段：
+- `protocol/vision.yaml` 的 `protocol.version` → `"1.0.0"`、`protocol.status` → `frozen`，
+  并在文件头定义全仓共用的 `draft` / `frozen` 两档词汇（仓内此前无既有约定，`git log -S` 无命中）；
+- 34 个字段全部补齐五要素，浮点缺失值由 `0` 改为 **NaN**（`0x7FC00000`）并配
+  `normal_valid` / `valid` / `state` 显式标记；整型无量纲字段补 `unit: "1"`；
+- `TrackState` 四个取值补 doc，理清 `Lost`（保留期已过、待删除）与 `TempLost`（保留期内）的边界；
+- 生成器加两条硬校验：字段缺 `doc` 报错；`float32` / 整型字段缺 `unit`、或非数值字段写了
+  `unit` 报错——避免下一个字段又退回「只有名字没有语义」；
+- 版本语义：加字段走 1.x（尾部追加，`.msg` 与 `vision.hpp` 的老读者忽略即可）；删字段 /
+  改类型 / 改单位 / 改坐标系 / 改字段顺序属不兼容，须升 2.0+ 并给兼容期与影响面清单。
+
+Reason:
+- 契约的价值在于**可以按它写代码而不被推翻**，`draft` 一天不摘，下游就一天要读源文件猜；
+- 五要素是 README 的硬要求，不是加分项。缺 `unit` 的 `armor_id` 在生成物里和 `yaw` 长得一样，
+  下游很难判断哪个要乘 0.0175；
+- NaN 而不是 0：0 是每个浮点量的合法取值，用 0 表示缺失等于让下游无法发现 bug——后端会把
+  未解算的目标当成「就在原点」，这是赛场上最难查的一类错误；
+- 加校验而不是靠 review：字段表是生成物，漏写 doc 的字段会静默变成空单元格，只有生成器报错
+  才能拦住。
+
+Alternatives:
+- 保持 `draft` 只补 doc：改动更小，但下游仍拿不到「不会随意变」的承诺；
+- 用 `stable` 作状态词：与 `draft` 不对偶，且组织内其他仓未使用；`frozen` 与中文「冻结」直译一致；
+- 缺失值继续用 0 + 有效位：需要给每个浮点量配一个 bool，消息反而更胖，且 NaN 本来就在 IEEE-754 里；
+- 冻结前拆分消息（把 `Observation` 的 12 个字段按检测/解算拆两条）：字段更多、链路更复杂，
+  且 34 个字段的量级还不值得拆。
+
+Rejected:
+- 本次顺带冻结 `lower_link` / `robolink`：两者仍在候选稿，三个冲突点等组长裁决，混在一起会让
+  这次 PR 同时承担「冻结」与「改语义」两种风险；
+- 顺带冻结 `WorldSnapshot` 的 A–F 分区与 `ActionMask` / `Decision`：那是决策层接口，README 标
+  「待冻结（P0）」，属另一条线；
+- 在 `.msg` 里新增 `# 单位` 之外的机器可读元数据：ROS 2 的 `.msg` 没有这个能力，造出来下游
+  也用不上，单位留在 `vision.yaml` 与字段表里即可。
+
+Source: `README.md` §约定（REP-103/105、精度必带、`-1` 约定）与 §接口字段必须写清；
+`.github/workflows/ci.yml` 的 `gen-check`；`diesel_vision_frontend` / `diesel_vision_backend`
+对 `Observation` / `WorldSnapshot` 的使用；冻结前的基线为 `v0.1.0 · draft`（2026-11-14）。
