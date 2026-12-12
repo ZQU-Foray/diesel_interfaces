@@ -177,7 +177,8 @@ def cpp_field(field, spec):
             return f"{cpp} {name}{init};", [], f"{ros} {name}"
         return f"std::array<{cpp}, {size}> {name};", [], f"{ros}[{size}] {name}"
     if base in spec.get("enums", {}):
-        return f"{base} {name};", [], f"{base} {name}"
+        # ROS 声明用 uint8（rosidl 不认自定义枚举类型）；C++ 侧保留枚举类。契约数值不变。
+        return f"{base} {name};", [], f"uint8 {name}"
     # 嵌套消息
     cap = field.get("cap")
     if not cap:

@@ -6,7 +6,7 @@
 # 单位: 1
 uint8 id
 # 目标类别，取值见枚举 TargetClass；轨迹建立时确定，类别改变时须新建轨迹而不是原地改写。
-TargetClass target_class
+uint8 target_class
 # 轨迹当前估计位置，世界系（REP-105 map）；从未解算到世界系时三分量均填 NaN，由 state 判定含义。禁止填 0，0 是场地原点。
 # 单位: m
 float32[3] xyz_world
@@ -26,4 +26,4 @@ float32 age_s
 # 单位: 1
 uint16 missed_frames
 # 轨迹状态，取值见枚举 TrackState（0 丢失 · 1 检测中 · 2 跟踪中 · 3 短暂丢失）；Lost 只用于保留期的最后阶段。
-TrackState state
+uint8 state

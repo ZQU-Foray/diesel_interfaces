@@ -7,9 +7,9 @@ builtin_interfaces/Time stamp
 # 相机光学系帧名，REP-105 约定、全小写、`_frame` 结尾，如 camera_optical_frame；同一条话题上恒定，取值为该相机标定时的光学系名。未知时不得填空串，发观测前必须解算。
 string frame_id
 # 目标类别，取值见枚举 TargetClass（0 装甲板 · 1 能量机关 · 2 前哨站 · 3 基地 · 4 未识别）；分不清类别时填 Unknown，不得猜成 Armor。
-TargetClass target_class
+uint8 target_class
 # 观测来源，取值见枚举 ObservationSource（0 自车相机 · 1 友军共享）；无「未知」值，观测必须标明来源。
-ObservationSource source
+uint8 source
 # 装甲板编号 0–2；-1 表示未编号（含非装甲板类别）。不得用 0 混充「第一号板」。
 # 单位: 1
 int8 armor_id
