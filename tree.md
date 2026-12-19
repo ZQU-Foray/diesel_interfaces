@@ -31,6 +31,7 @@
 ├── tests/
 │   ├── lower_link_test.cpp      生成物的契约测试
 │   ├── test_gen.py              生成器测试（CI 的 test-python 作业跑）
+│   ├── test_package_layout.py   三包身份与构建类型；两个 ROS 包分别通过 ament 注册
 │   └── fixtures/sample.yaml     生成器测试样例——非真实协议
 ├── diesel_ros_interfaces_onboard/     ROS 2 接口包骨架（onboard 域）
 │   ├── package.xml

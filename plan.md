@@ -1,7 +1,7 @@
 # 开发计划
 
-> 状态截至 2026-12-19：基线 `feat/interfaces-phase2`（自最新 `origin/dev` `448ba54` 切出）；本地逻辑提交已完成（集成快照 `7c97643`），另有 t14 文档补证提交；未 push、未创建远端 PR。
-> 公告与收尾评论已由 Captain 按授权在 #22 发布；**仅 Captain 可发 #22 评论**，集成成员未直接发表评论。推送与创建 PR 须用户再次明确确认，当前均未执行。
+> `feat/interfaces-phase2` 基于 `448ba54`，已发布并创建 [PR #23](https://github.com/ZQU-Foray/diesel_interfaces/pull/23) → `dev`。
+> 发布前状态与授权公告见交付快照；下文原集成记录以 `27e0579` 为界。
 > - 公告：<https://github.com/ZQU-Foray/diesel_interfaces/issues/22#issuecomment-7866386761>
 > - 收尾：<https://github.com/ZQU-Foray/diesel_interfaces/issues/22#issuecomment-7867210337>
 > 规范以 `foray_docs` 为准，本文件只记录本仓计划与待确认项。
@@ -27,7 +27,7 @@
 - [ ] 裁判系统消息：2027 裁判协议版本、官方消息清单与各消费者待 #20 确认；当前无已批准候选（仓内旧记录版本 `V1.7.0 (20241225)`，7 条消息）
 - [ ] 待 #20 确认后同步 `foray_docs`：`algorithm_structure.md` 当前仍钉 `V1.7.0`，2027 追溯矩阵需同步更新（本仓只登记待办，不直接改该仓）
 - [ ] 生成链与 CI 门禁：当前 `gen_lower_link.py` 无 `--check`、CI 无 gen-check；补生成器 `--check` 与 CI gen-check 门禁另行评审（本阶段不新增 CI）
-- [ ] 经用户再次明确确认后，由 Captain/负责人推送 `feat/interfaces-phase2` 并按 `PR_DRAFT.md` 创建目标为 `dev` 的 PR（仅 Captain 发 #22 评论；当前未确认、未执行）
+- [x] 经用户授权发布分支并创建 PR #23 → `dev`。
 
 ## 候选内容处置建议（仅建议，未批准；不冻结字段）
 
@@ -68,7 +68,7 @@
 
 ## 当前 Agent State
 
-READY_FOR_PR——t13 独立验收通过，本地 6 个逻辑提交（集成快照 `7c97643`）与 t14 文档补证提交完成，工作树 clean；未 push、未创建远端 PR；推送与创建 PR 须用户再次明确确认。D06 下游确认与组织记录仍待完成，远端 CI 未运行。仅 Captain 可发 #22 评论（公告与收尾链接见文件头）。
+VERIFYING——PR #23 首次 ROS CI 因零测试失败。接入包身份测试后，Humble 本地 `colcon build` 三包成功，`colcon test --return-code-on-test-failure` 通过；`colcon test-result --all` 报 4 条结果（两包各一条 CTest 和一条 xUnit，零错误、失败、跳过），`python3 -m pytest tests -q` 22 passed。待远端复验；D06 下游确认及组织记录仍未完成。
 
 评审记录：首轮 F1–F4 修正提交类型、裁判协议状态、校验注释和进度；第二轮 F5–F6 修正提交范围与注释拆分，第三轮确认已修复。第三轮 F7–F8 修正过期状态与漏计本文件的问题：集成前 `git status --short -uall` 实测 8 项修改（5 份文档、3 处测试及 CI 文件）、12 项删除、9 个新增文件。t11 失败记录保留在任务历史，不计入通过记录。t13 独立收尾验收通过（只读复核 F1–F8 全部关闭、计数相符、D06/CI 未虚报、测试与构建证据可信）；t7 完成本地集成与最终复核；t14 仅做最终文档补证（公告/权限与提交快照），不改实现；详见 `phase2-evidence.md`。
 
@@ -92,7 +92,7 @@ base:         448ba54
 branch:       feat/interfaces-phase2
 commits:      集成快照 7c97643（0323696, 79b97e2, d73d132, 80d6b39, 71bf08f, 7c97643）+ t14 文档补证提交（本文件所在提交，不自引哈希）
 working tree: clean（补证提交后复核 `git status --short -uall` 无输出）
-remote:       未 push；无远端 feat/interfaces-phase2；未删除或 prune 任何分支/跟踪引用；仅 Captain 按授权发 #22 评论（链接见文件头）
+remote:       发布前快照未推送；后续发布记录见页首。
 handoff:      PR_DRAFT.md（目标 dev）、phase2-evidence.md（分支清点、验证、Phase 3 移交）
 
 ## 模糊点与待确认项

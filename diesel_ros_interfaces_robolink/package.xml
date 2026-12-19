@@ -9,6 +9,7 @@
   <license>Proprietary</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
+  <test_depend>ament_cmake_pytest</test_depend>
 
   <!-- 骨架阶段不声明 rosidl / 消息依赖；首个已评审契约落地后再补充。 -->
 

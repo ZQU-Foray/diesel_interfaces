@@ -196,3 +196,7 @@ Rejected:
 - 把机间态势协议迁到别处或保留在 README 待冻结：D11 移出 2027 范围，另议。
 
 Source: #22；`foray_docs/interface_contract.md` §14.3/§14.4；`diesel_2027_traceability.md` D02/D06/D11；`foray_docs/AGENTS.md`；2026-12-06 视觉冻结 Decision（历史）。
+
+## PR #23：保留 ROS 非零测试门禁
+
+独立 pytest 不会向 colcon 提交结果。两个 ROS 包在 `BUILD_TESTING` 下通过 `ament_cmake_pytest` 各验证自身目录名、清单名、CMake 项目名和构建类型。仓库 pytest 使用同一测试覆盖三个包；纯 CMake 包不引入 ROS 依赖。不豁免 `require-tests`，也不为测试新增消息契约。
