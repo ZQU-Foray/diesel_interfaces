@@ -133,3 +133,66 @@ Rejected:
 Source: `README.md` §约定（REP-103/105、精度必带、`-1` 约定）与 §接口字段必须写清；
 `.github/workflows/ci.yml` 的 `gen-check`；`diesel_vision_frontend` / `diesel_vision_backend`
 对 `Observation` / `WorldSnapshot` 的使用；冻结前的基线为 `v0.1.0 · draft`（2026-11-14）。
+
+> **后续（2026-12-19）**：本条冻结已被下方 D02/D06 退役 Decision 取代；旧视觉契约退出在役，冻结状态仅作历史。
+
+---
+
+## Decision
+
+Date: 2026-12-19
+
+Context: `foray_docs` Phase 1（`fcc3d1f`）裁决了 D01/D03/D04/D17/D20/D21/D22；本仓 #22 要求在最新 `origin/dev`（`448ba54`）上重建基线、建立三目标包骨架并同步治理文档。旧功能分支的 RoboLink 成果与旧单包 `diesel_interfaces` 不是基线；`lower_link` / `robolink` 仍是候选，`#20` 未批准具体字段。
+
+Decision:
+- 以 `origin/dev` `448ba54` 切出 `feat/interfaces-phase2` 作为本次唯一开发基线，PR 目标为 `dev`；不继承旧功能分支成果，旧分支按 D04 保留并标记停用，不删除、不改写历史。
+- 仓根作为容器，按 D17/`package_naming.md` 建立三个目标包骨架：`diesel_ros_interfaces_onboard`（ros/interfaces/onboard）、`diesel_ros_interfaces_robolink`（ros/interfaces/robolink）、`diesel_proto_codec_robolink`（proto/codec/robolink）。三者目录基名、`package.xml` 的 `<name>` 与 CMake `project()` 逐字相等；状态为骨架、版本 `0.0.0`、未发布。
+- 骨架阶段不预建消息、服务、Action、生成类型、编解码实现或任何字段，不启用 rosidl 生成；首个契约须按 `interface_contract.md` 与 RFC 评审后另行加入。
+- 两个 ROS 包使用 `ament_cmake` 构建；`diesel_proto_codec_robolink` 使用纯 CMake（`build_type=cmake`），不依赖 ROS 2 运行时、ROS 消息或 `diesel_ros_*`，允许 `ros → proto` 依赖（D14）。
+- `lower_link` 与 `robolink` 维持候选；本轮不批准、不冻结字段、不迁移，处置建议仅记入 `plan.md`，最终归属与迁移待评审。
+- D21 的 `diesel_decision → diesel_autonomy` 更名与 `diesel_teleop` / `diesel_safety` 新建不在本仓执行，不声称已发生。
+
+Reason:
+- `package_naming.md` 要求新包直接使用四段式命名、仓包分离、包身份三处一致；空骨架可以让名称与构建入口先可校验，而不预占未评审契约。
+- `interface_contract.md` 规定候选不冻结、公共契约须有真实跨仓生产者/消费者并按评审准入；提前生成消息会把提案固化成事实契约。
+- D14 区分工作空间构建与运行依赖：纯协议包在 ROS 工作空间用 CMake 构建不构成 ROS 运行时依赖。
+
+Alternatives:
+- 在骨架中先放 `msg/` 或 rosidl 生成占位：可更早验证生成链，但会引入未经评审的消息/字段，无法通过准入。
+- 让 `diesel_proto_codec_robolink` 依赖 `ament_cmake`：构建更统一，但把纯协议包绑到 ROS 构建面，违反 D14 边界。
+
+Rejected:
+- 继续使用旧单包 `diesel_interfaces`，或把旧视觉消息/旧分支 RoboLink 成果直接迁入新包（违反 D01/D03/D17，且旧视觉按 D02 退役）。
+- 趁建包冻结 `lower_link` 或 `robolink` 字段（超出 #22 范围，字段未经评审）。
+
+Source: [diesel_interfaces#22](https://github.com/ZQU-Foray/diesel_interfaces/issues/22)；[foray_docs/package_naming.md](https://github.com/ZQU-Foray/foray_docs/blob/main/package_naming.md)；[foray_docs/interface_contract.md](https://github.com/ZQU-Foray/foray_docs/blob/main/interface_contract.md)；[foray_docs/diesel_2027_traceability.md](https://github.com/ZQU-Foray/foray_docs/blob/main/diesel_2027_traceability.md)；基线 `448ba54`；#20 RFC（字段未冻结）。
+
+---
+
+## Decision
+
+Date: 2026-12-19
+
+Context: 旧视觉前后端契约在 2026-12-06 冻结为 v1.0.0，但 `foray_docs` Phase 1 的 D02/D06 将其五类型列为待退役旧公共契约；#22 要求在 `dev` 派生分支移除在役定义、生成物、脚本、测试与 CI 引用，不保留归档副本，也不改未合并旧分支；同时 D11 把机间直接通信（含机间态势协议）移出 2027 范围。D06 的退役顺序要求通知与下游确认，目前尚未完成。
+
+Decision:
+- 旧视觉契约的五个类型（`Observation` / `ObservationArray` / `TrackedTarget` / `WorldSnapshot` / `GimbalCommand`）退出在役：在本次分支移除 `protocol/vision.md`、`protocol/vision.yaml`、`scripts/gen_vision.py`、`generated/vision.hpp`、`generated/vision_table.md`、对应五个 `.msg`、`tests/test_gen_vision.py`、`tests/vision_test.cpp` 及相关 CI/生成器引用；不保留归档副本，仅以 Git 历史追溯。
+- 不删改旧分支，不动其他仓，不退役视觉业务；不预设替代类型。
+- `README.md` / `tree.md` / `plan.md` / `decision.md` / `AGENTS.md` 不再把旧视觉契约列为现行接口，旧名仅作历史；退役整体状态保持“未完成（D06）”，不得宣称“已退役/已迁移/已冻结”。
+- README 不把机间态势协议列为本仓 2027 范围；D11 职责保留，另行评审，本仓不承载。
+- 本条取代 2026-12-06 的视觉冻结决定，原条目保留为历史。
+
+Reason:
+- D02/D06 与 `interface_contract.md` §14 要求退役对象退出在役定义/生成/构建，且不以归档副本代替清理；保留 frozen 表述会误导下游继续依赖。
+- D06 下游确认未完成，若把“本分支移除”写成“退役完成”会跳级记录，违反状态必须按事实写作的要求。
+- D11 是范围裁决，不是赛规结论；README 写为 2027 范围会错误占用规划。
+
+Alternatives:
+- 保留旧视觉文件或归档副本并标 deprecated：违反 D02 不保留归档副本，且旧定义可能被误用。
+- 在移除前等待 D06 全部确认：顺序更完整，但本分支的退役执行是 #22 明确范围；本决策只把组织级完成状态保持未完成。
+
+Rejected:
+- 以新名称重建替代类型（如重命名 `Observation`）：#22 不批准新契约，`interface_contract.md` 不预设替代类型。
+- 把机间态势协议迁到别处或保留在 README 待冻结：D11 移出 2027 范围，另议。
+
+Source: #22；`foray_docs/interface_contract.md` §14.3/§14.4；`diesel_2027_traceability.md` D02/D06/D11；`foray_docs/AGENTS.md`；2026-12-06 视觉冻结 Decision（历史）。
