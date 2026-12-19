@@ -11,6 +11,8 @@
 ├── AGENTS.md                AI 协作规范
 ├── plan.md                  开发计划、进度与候选处置建议
 ├── decision.md              关键工程决策日志（含退役留痕）
+├── PR_DRAFT.md              dev PR 草案（标题、正文、验证与待确认；仅本地，未推送）
+├── phase2-evidence.md       Phase 2 证据归档（分支清点、验证记录与 Phase 3 移交）
 ├── tree.md                  本文件
 ├── CODEOWNERS               Review 自动分派
 ├── .diesel-layer             所属层与依赖边界
