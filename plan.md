@@ -1,6 +1,9 @@
 # 开发计划
 
-> 状态截至 2026-12-19：基线 `feat/interfaces-phase2`（自最新 `origin/dev` `448ba54` 切出）；本地逻辑提交已完成，未 push、未创建远端 PR。
+> 状态截至 2026-12-19：基线 `feat/interfaces-phase2`（自最新 `origin/dev` `448ba54` 切出）；本地逻辑提交已完成（集成快照 `7c97643`），另有 t14 文档补证提交；未 push、未创建远端 PR。
+> 公告与收尾评论已由 Captain 按授权在 #22 发布；**仅 Captain 可发 #22 评论**，集成成员未直接发表评论。推送与创建 PR 须用户再次明确确认，当前均未执行。
+> - 公告：<https://github.com/ZQU-Foray/diesel_interfaces/issues/22#issuecomment-7866386761>
+> - 收尾：<https://github.com/ZQU-Foray/diesel_interfaces/issues/22#issuecomment-7867210337>
 > 规范以 `foray_docs` 为准，本文件只记录本仓计划与待确认项。
 
 ## 任务列表
@@ -24,7 +27,7 @@
 - [ ] 裁判系统消息：2027 裁判协议版本、官方消息清单与各消费者待 #20 确认；当前无已批准候选（仓内旧记录版本 `V1.7.0 (20241225)`，7 条消息）
 - [ ] 待 #20 确认后同步 `foray_docs`：`algorithm_structure.md` 当前仍钉 `V1.7.0`，2027 追溯矩阵需同步更新（本仓只登记待办，不直接改该仓）
 - [ ] 生成链与 CI 门禁：当前 `gen_lower_link.py` 无 `--check`、CI 无 gen-check；补生成器 `--check` 与 CI gen-check 门禁另行评审（本阶段不新增 CI）
-- [ ] 推送 `feat/interfaces-phase2` 并按 `PR_DRAFT.md` 创建目标为 `dev` 的 PR（本阶段禁止远端写入，由 Captain/负责人执行）
+- [ ] 经用户再次明确确认后，由 Captain/负责人推送 `feat/interfaces-phase2` 并按 `PR_DRAFT.md` 创建目标为 `dev` 的 PR（仅 Captain 发 #22 评论；当前未确认、未执行）
 
 ## 候选内容处置建议（仅建议，未批准；不冻结字段）
 
@@ -58,15 +61,16 @@
 | 3 | `test` | `d73d132` | 修正测试与 CI 中过时的 gen-check 说明（仅注释） |
 | 4 | `docs` | `80d6b39` | 对齐 README 的需求与状态 |
 | 5 | `docs` | `71bf08f` | 同步 tree/plan/decision/AGENTS 治理文档 |
-| 6 | `docs` | 交付提交 | 归档 `PR_DRAFT.md`、`phase2-evidence.md` 并更新 plan/tree 最终本地状态（本文件所在提交） |
+| 6 | `docs` | `7c97643` | 集成快照交付提交：归档 `PR_DRAFT.md`、`phase2-evidence.md` 并更新 plan/tree 最终本地状态 |
+| 7 | `docs` | 本文件所在提交（t14 文档补证，不自引哈希） | 更正公告/权限描述，记录两条 #22 评论与集成快照 `7c97643`；不改实现 |
 
-提交信息均按组织 Conventional Commits；无贴切 scope 时省略。最终复核、原树保全与命令结果见 `phase2-evidence.md`。
+前 6 个提交构成集成快照 `7c97643`；第 7 个为后续文档补证。提交信息均按组织 Conventional Commits；无贴切 scope 时省略。最终复核、原树保全与命令结果见 `phase2-evidence.md`。
 
 ## 当前 Agent State
 
-READY_FOR_PR——t13 独立验收通过，本地 6 个逻辑提交完成，工作树 clean；未 push、未创建远端 PR。D06 下游确认与组织记录仍待完成，远端 CI 未运行。
+READY_FOR_PR——t13 独立验收通过，本地 6 个逻辑提交（集成快照 `7c97643`）与 t14 文档补证提交完成，工作树 clean；未 push、未创建远端 PR；推送与创建 PR 须用户再次明确确认。D06 下游确认与组织记录仍待完成，远端 CI 未运行。仅 Captain 可发 #22 评论（公告与收尾链接见文件头）。
 
-评审记录：首轮 F1–F4 修正提交类型、裁判协议状态、校验注释和进度；第二轮 F5–F6 修正提交范围与注释拆分，第三轮确认已修复。第三轮 F7–F8 修正过期状态与漏计本文件的问题：集成前 `git status --short -uall` 实测 8 项修改（5 份文档、3 处测试及 CI 文件）、12 项删除、9 个新增文件。t11 失败记录保留在任务历史，不计入通过记录。t13 独立收尾验收通过（只读复核 F1–F8 全部关闭、计数相符、D06/CI 未虚报、测试与构建证据可信）；t7 完成本地集成与最终复核，见 `phase2-evidence.md`。
+评审记录：首轮 F1–F4 修正提交类型、裁判协议状态、校验注释和进度；第二轮 F5–F6 修正提交范围与注释拆分，第三轮确认已修复。第三轮 F7–F8 修正过期状态与漏计本文件的问题：集成前 `git status --short -uall` 实测 8 项修改（5 份文档、3 处测试及 CI 文件）、12 项删除、9 个新增文件。t11 失败记录保留在任务历史，不计入通过记录。t13 独立收尾验收通过（只读复核 F1–F8 全部关闭、计数相符、D06/CI 未虚报、测试与构建证据可信）；t7 完成本地集成与最终复核；t14 仅做最终文档补证（公告/权限与提交快照），不改实现；详见 `phase2-evidence.md`。
 
 ## Before Snapshot（集成前）
 
@@ -86,9 +90,9 @@ risk level:    L1
 
 base:         448ba54
 branch:       feat/interfaces-phase2
-commits:      0323696, 79b97e2, d73d132, 80d6b39, 71bf08f + 本文件所在交付提交（docs）
-working tree: clean（交付提交后复核 `git status --short -uall` 无输出）
-remote:       未 push；无远端 feat/interfaces-phase2；未删除或 prune 任何分支/跟踪引用
+commits:      集成快照 7c97643（0323696, 79b97e2, d73d132, 80d6b39, 71bf08f, 7c97643）+ t14 文档补证提交（本文件所在提交，不自引哈希）
+working tree: clean（补证提交后复核 `git status --short -uall` 无输出）
+remote:       未 push；无远端 feat/interfaces-phase2；未删除或 prune 任何分支/跟踪引用；仅 Captain 按授权发 #22 评论（链接见文件头）
 handoff:      PR_DRAFT.md（目标 dev）、phase2-evidence.md（分支清点、验证、Phase 3 移交）
 
 ## 模糊点与待确认项
@@ -115,6 +119,6 @@ Commit: 448ba54
 - [x] 旧视觉在役引用清零——t4：12 个旧视觉文件删除、在役目录零引用，仅历史说明保留
 - [ ] D06 下游确认与组织记录——旧视觉退役全流程尚未完成，不宣称退役完成
 - [x] Phase 2 独立验收——t13 通过（只读复核）；结论随 `phase2-evidence.md` 归档
-- [x] 本地逻辑提交与交付文档——6 个单元提交，仅含已审 t2/t3 文件与交付文档；提交哈希见上表与 `phase2-evidence.md`
+- [x] 本地逻辑提交与交付文档——集成快照 `7c97643`（6 个单元提交）+ t14 文档补证提交；仅含已审 t2/t3 文件与交付文档；提交哈希见上表与 `phase2-evidence.md`
 - [x] 原树保全复核——旧树仍 `bea6e72`、仅未跟踪 `PR_DRAFT.md`（sha256 未变），未改其他仓
 - [x] 交付物不声称 CI 绿灯、不声称退役完成（仅列本地验证证据；CI 需 PR 后判定）

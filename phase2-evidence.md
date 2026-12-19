@@ -2,8 +2,8 @@
 
 > 记录时间：2026-12-19（Asia/Shanghai）。
 > 基线：最新 `origin/dev` `448ba545d91d8dc08d6531b22d3290c78dc2f335`，从该提交切出 `feat/interfaces-phase2`。
-> 依据公告：<https://github.com/ZQU-Foray/diesel_interfaces/issues/22#issuecomment-7866386761>（公告正文不在本仓逐字复制；以下校正事实以该链接与任务分派为准）。
-> 范围：全部写入仅在 `/home/ryanz/Projects/diesel_interfaces-phase2`；旧树与其他仓只读；未执行 push、建远端 PR、删分支、prune、改写历史或远端评论。
+> 依据公告：<https://github.com/ZQU-Foray/diesel_interfaces/issues/22#issuecomment-7866386761>（公告正文不在本仓逐字复制；以下校正事实以该链接与任务分派为准）；收尾评论：<https://github.com/ZQU-Foray/diesel_interfaces/issues/22#issuecomment-7867210337>。
+> 范围：全部写入仅在 `/home/ryanz/Projects/diesel_interfaces-phase2`；旧树与其他仓只读；集成成员未执行 push、建远端 PR、删分支、prune、改写历史或远端评论。公告与收尾评论已由 Captain 按授权在 #22 发布（链接见上；仅 Captain 可发 #22 评论）；推送与创建 PR 须用户再次明确确认。
 
 ## 1. 本地提交
 
@@ -14,12 +14,13 @@
 | 3 | `test` | `d73d1324239c38c7aa551581a30155ae13187ad2` | 修正测试与 CI 中过时的 gen-check 说明（仅注释） |
 | 4 | `docs` | `80d6b395405e1df43599357e118af87a3ff18dc5` | 对齐 README 的 Phase 2 需求与状态 |
 | 5 | `docs` | `71bf08f1e74680a837fcfe3bcf8414587f4b3968` | 同步 tree/plan/decision/AGENTS 治理文档 |
-| 6 | `docs` | 本文件所在交付提交 | 归档 `PR_DRAFT.md`、`phase2-evidence.md` 并更新 plan/tree 最终本地状态 |
+| 6 | `docs` | `7c97643a6addd1cde6023b527be7afe40ca51d40` | 集成快照交付提交：归档 `PR_DRAFT.md`、`phase2-evidence.md` 并更新 plan/tree 最终本地状态 |
+| 7 | `docs` | 本文件所在提交（t14 文档补证，不自引哈希） | 更正公告/权限描述，记录两条 #22 评论与集成快照 `7c97643`；不改实现 |
 
-- 基线：`448ba54`；交付提交后相对基线共 6 个本地提交，`feat/interfaces-phase2` 相对 `origin/dev` 领先 6、落后 0。
+- 基线：`448ba54`；前 6 个提交构成集成快照 `7c97643`，`feat/interfaces-phase2` 相对 `origin/dev` 领先 6、落后 0；其后第 7 个提交为本次 t14 文档补证（提交后领先 7、落后 0）。
 - 提交类型按组织 Conventional Commits；文档/构建/测试类无贴切 scope，故省略 scope。
-- 提交后工作树 clean（`git status --short -uall` 无输出）；本次交付提交自身的哈希需在提交后由 `git log -1 -- phase2-evidence.md` 读取，不写入本文件以避免自引用。
-- 变更范围：5 份文档、3 处测试/CI 文件、12 项旧视觉删除、9 个三包新增文件、2 个交付文档；无其他文件。
+- 集成快照提交后工作树 clean；本次文档补证提交后再次复核 `git status --short -uall` 无输出。第 7 个提交自身的哈希不在本文件自引，提交后由 `git log -1 -- phase2-evidence.md` 读取。
+- 变更范围：5 份文档、3 处测试/CI 文件、12 项旧视觉删除、9 个三包新增文件、2 个交付文档；无其他文件。第 7 项仅修订 3 份文档，不新增文件。
 
 ## 2. 旧分支清点（脱敏）
 
@@ -57,7 +58,8 @@
 - **t10（第三轮修复）**：修正 F5–F6——scope 仅用本仓授权词表或省略；docs 与 test/CI 注释拆分清楚。
 - **t12（Captain 裁决后修订）**：修正 F7–F8——改为工程里程碑、清除过期待办状态、补记集成前实测 8M/12D/9??。
 - **t13（独立收尾验收）**：只读复核通过——F1–F8 全部关闭、计数相符、D06 与 CI 未虚报、测试/构建证据可信、原树与 refs 未变。
-- **t7（本次集成）**：按最终树重新验证 CI YAML、C++、pytest、三包构建、生成一致性/金丝雀、格式与保全，并补齐交付文档。最终差异比 t4 多出：`ci.yml` 与 `tests/lower_link_test.cpp` 的注释修订、README/plan 的 t8/t10/t12 修订、以及 `PR_DRAFT.md` 与 `phase2-evidence.md` 两个交付文档。
+- **t7（本地集成）**：按最终树重新验证 CI YAML、C++、pytest、三包构建、生成一致性/金丝雀、格式与保全，并补齐交付文档。最终差异比 t4 多出：`ci.yml` 与 `tests/lower_link_test.cpp` 的注释修订、README/plan 的 t8/t10/t12 修订、以及 `PR_DRAFT.md` 与 `phase2-evidence.md` 两个交付文档。
+- **t14（最终文档补证）**：Captain 终检指出公告/评论描述与既成事实不符；仅修正 `PR_DRAFT.md`、`phase2-evidence.md`、`plan.md` 的评论/权限描述与提交快照，未改实现，未执行远端操作。
 - **t11 失败记录**保留在任务历史，不计入通过记录；t12 仅修 F7/F8，未自行验收。
 
 受保护文件核对：`protocol/lower_link.md`、`protocol/lower_link.yaml`、`protocol/robolink.md`、`scripts/gen_lower_link.py`、`generated/lower_link.hpp`、`generated/message_table.md`、`tests/fixtures/sample.yaml`、`.diesel-layer`、`requirements.txt` 与基线 `448ba54` 完全一致；`scripts/gen_lower_link.py:15` 与 `protocol/lower_link.yaml:8` 的旧注释留待 #15，未改候选与生成器。
@@ -96,7 +98,8 @@
 - **lower_link / robolink 候选**：`lower_link` 消息表待算法组 + 电控组填写；`robolink` v0.2 三个待裁决点（帧层归属/时间戳/消息号分段）未决；是否及如何迁入 `diesel_proto_codec_robolink` / `diesel_ros_interfaces_robolink` 仅作建议，未批准、未冻结、未迁移。
 - **跨组待确认**：周期与超时/失效阈值权威落点、`frame_id` 是否采用与表示、下位机绝对时间来源。
 - **旧分支**：6 条旧线 + 1 条残留跟踪引用的归属/清理待负责人确认；本阶段不删、不 prune、不 push。
-- **PR**：`PR_DRAFT.md` 仅为本地草案；推送分支与创建目标为 `dev` 的远端 PR 尚未执行（本阶段禁止远端写入）。
+- **#22 评论**：公告与收尾评论由 Captain 按授权发布（链接见文件头）；仅 Captain 可发 #22 评论，集成成员未直接发表评论。
+- **PR**：`PR_DRAFT.md` 仅为本地草案；推送分支与创建目标为 `dev` 的远端 PR 尚未执行；推送与创建 PR 须用户再次明确确认，由 Captain/负责人执行。
 - **CI**：远端 CI 未运行，不声称绿灯；本机 `rosdep` 未初始化，未运行 rosdep，`README.md` 也未声称已验证 rosdep install。
 - **其他仓**：残留文本引用由各仓负责人后续处理，本次未修改任何其他仓。
 
@@ -111,5 +114,5 @@
 - [ ] 完成 D06 下游确认与组织记录，更新旧视觉退役状态
 - [ ] 确认旧分支负责人与处置（含 PR #7、#15 Issue、残留跟踪引用禁止 prune）
 - [ ] 复核并清理其他仓残留引用（视觉后端/导航/元仓/组织仓审计证据等）
-- [ ] 推送 `feat/interfaces-phase2` 并按 `PR_DRAFT.md` 创建目标为 `dev` 的 PR，记录 PR 编号与 CI 结果
+- [ ] 经用户再次明确确认后，由 Captain/负责人推送 `feat/interfaces-phase2` 并按 `PR_DRAFT.md` 创建目标为 `dev` 的 PR，记录 PR 编号与 CI 结果
 - [ ] 保持 Phase 2 的 `t11` 失败记录与 `t13` 验收记录可追溯，不将未完成事项改写为已完成
