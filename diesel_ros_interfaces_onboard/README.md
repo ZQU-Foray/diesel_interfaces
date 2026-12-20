@@ -1,7 +1,7 @@
 # diesel_ros_interfaces_onboard
 
 > 包身份：`family=ros` · `role=interfaces` · `domain=onboard`（D17 目标包名）
-> 状态：**包含首个视觉 → 决策目标态势契约**——`msg/VisionTarget.msg`、`msg/VisionTargetArray.msg`（按 #21 定稿）。
+> 状态：**包含视觉目标态势与内部观测契约**——`msg/VisionTargetArray.msg`、`msg/VisionObservationArray.msg` 等（按 #21 定稿）。
 
 本包是 `diesel_interfaces` 仓根容器内的目标 ROS 2 接口包，规划承载机内跨包公共接口（onboard 域）。
 

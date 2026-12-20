@@ -14,6 +14,8 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   DEPENDENCIES std_msgs geometry_msgs
 )
 
+ament_export_dependencies(rosidl_default_runtime)
+
 if(BUILD_TESTING)
     find_package(ament_cmake_pytest REQUIRED)
     ament_add_pytest_test(${PROJECT_NAME}_layout

@@ -17,11 +17,11 @@ Diesel 2027 接口契约仓库：仓根作为容器，按代码职能承载目�
 | **目标** | 已裁决的规划，尚未落地或尚未完整落地 |
 | **历史** | 已退役或被取代，仅通过 Git 历史追溯 |
 
-本仓当前**没有已冻结的公共契约**；三个目标包仅为骨架。
+本仓当前已有按 #21 定稿的视觉目标态势与内部观测消息（`VisionTargetArray` / `VisionObservationArray`）；其余目标包仍为骨架。
 
 ## 快速开始
 
-> 当前只有三包骨架与协议候选，没有已评审的消息或字段，也不提供可运行节点。
+> 当前 `diesel_ros_interfaces_onboard` 已定义视觉目标态势与内部观测消息；其余两包仍为骨架，本仓不提供可运行节点。
 
 ```bash
 # 1. 拉取
@@ -29,7 +29,7 @@ git clone git@github.com:ZQU-Foray/diesel_interfaces.git
 cd diesel_interfaces
 
 # 2. 环境
-#    需 ROS 2 Humble（两个 ROS 包骨架使用 ament_cmake；纯协议包只需 CMake + C++）
+#    需 ROS 2 Humble（两个 ROS 包使用 ament_cmake；纯协议包只需 CMake + C++）
 source /opt/ros/humble/setup.bash
 
 # 3. 构建三包
@@ -57,7 +57,7 @@ colcon build --symlink-install \
 
 | 包 | family / role / domain | 状态 | 职责 |
 |---|---|---|---|
-| [`diesel_ros_interfaces_onboard`](diesel_ros_interfaces_onboard/README.md) | `ros` / `interfaces` / `onboard` | 已含 `VisionTargetArray` / `VisionTarget`（#21 定稿） | 机内跨包公共 ROS 2 接口（onboard 域）目标落点 |
+| [`diesel_ros_interfaces_onboard`](diesel_ros_interfaces_onboard/README.md) | `ros` / `interfaces` / `onboard` | 已含 `VisionTargetArray` / `VisionTarget` 与 `VisionObservationArray` / `VisionObservation`（#21 定稿） | 机内跨包公共 ROS 2 接口（onboard 域）目标落点 |
 | [`diesel_ros_interfaces_robolink`](diesel_ros_interfaces_robolink/README.md) | `ros` / `interfaces` / `robolink` | 骨架：未发布，无 msg/srv/action、无字段 | RoboLink 相关 ROS 2 接口（robolink 域）目标落点 |
 | [`diesel_proto_codec_robolink`](diesel_proto_codec_robolink/README.md) | `proto` / `codec` / `robolink` | 骨架：未发布，无编解码实现、无字段 | RoboLink 协议编解码目标落点 |
 
@@ -65,7 +65,7 @@ colcon build --symlink-install \
 
 ## 接口
 
-当前 `diesel_ros_interfaces_onboard` 已定义 `VisionTargetArray` / `VisionTarget`；其余两包仍未定义 msg/srv/action。以下为本仓承载的协议候选与目标接口规划。
+当前 `diesel_ros_interfaces_onboard` 已定义 `VisionTargetArray` / `VisionTarget` 与 `VisionObservationArray` / `VisionObservation`；其余两包仍未定义 msg/srv/action。以下为本仓承载的协议候选与目标接口规划。
 
 ### 现状（候选）
 
@@ -79,7 +79,7 @@ colcon build --symlink-install \
 
 ### 目标与候选（未冻结）
 
-- **机内公共接口（`onboard` 域）**：`VisionTargetArray` / `VisionTarget` 已按 #21 定稿并落入 `diesel_ros_interfaces_onboard`；其他候选待 #20/#21 后续评审。字段语义以 #21 结论为准，不在 README 重复字段表。
+- **机内公共接口（`onboard` 域）**：`VisionTargetArray` / `VisionTarget` 与 `VisionObservationArray` / `VisionObservation` 已按 #21 定稿并落入 `diesel_ros_interfaces_onboard`；其他候选待 #20/#21 后续评审。字段语义以 #21 结论为准，不在 README 重复字段表。
 - **RoboLink 相关接口与编解码（`robolink` 域）**：ROS 2 接口规划进入 `diesel_ros_interfaces_robolink`，协议编解码规划进入 `diesel_proto_codec_robolink`；现有 `lower_link` / `robolink` 候选的归位与迁移只作建议，待评审。
 - **裁判系统消息**：2027 赛季采用的裁判协议版本、官方消息清单与各消费者**待 #20 确认**；当前无已批准候选。仓内旧记录版本为 `V1.7.0 (20241225)`（7 条消息）。
 
@@ -104,7 +104,7 @@ colcon build --symlink-install \
 ## 接口字段必须写清
 
 每个字段都要写：**语义 / 单位 / 坐标系 / 取值范围 / 缺失时如何表示**。
-`VisionTargetArray` / `VisionTarget` 的字段按 #21 定稿；其余候选字段以各自 `protocol/*.md` / `*.yaml` 为候选文本，待评审。
+`VisionTargetArray` / `VisionTarget` 与 `VisionObservationArray` / `VisionObservation` 的字段按 #21 定稿；其余候选字段以各自 `protocol/*.md` / `*.yaml` 为候选文本，待评审。
 
 ## 上下游
 
