@@ -1,4 +1,4 @@
-// 生成物 lower_link.hpp 的契约测试。CI 的 gen-check 作业编译并运行本文件。
+// 生成物 lower_link.hpp 的契约测试。当前 CI 没有 gen-check 作业，需手动编译并运行本文件。
 //
 // 它测的是**仓库里真实那份**生成物（由 protocol/lower_link.yaml 生成），与
 // tests/test_gen.py 互补——后者测生成器，用 fixture 造出消息来跑往返。

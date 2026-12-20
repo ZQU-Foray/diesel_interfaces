@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>diesel_proto_codec_robolink</name>
+  <version>0.0.0</version>
+  <description>D17 目标包骨架：RoboLink 协议编解码（proto/codec/robolink）；当前无已评审协议实现。</description>
+
+  <maintainer email="2077987156@qq.com">RyanZ</maintainer>
+  <license>Proprietary</license>
+
+  <buildtool_depend>cmake</buildtool_depend>
+
+  <!-- 纯协议包（D14）：不依赖 ROS 2 运行时、ROS 消息或 diesel_ros_*。 -->
+
+  <export>
+    <build_type>cmake</build_type>
+  </export>
+</package>

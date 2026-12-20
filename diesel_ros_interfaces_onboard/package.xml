@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>diesel_ros_interfaces_onboard</name>
+  <version>0.0.0</version>
+  <description>D17 目标包骨架：机内跨包公共 ROS 2 接口（onboard 域）；当前无已评审消息或字段。</description>
+
+  <maintainer email="2077987156@qq.com">RyanZ</maintainer>
+  <license>Proprietary</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <test_depend>ament_cmake_pytest</test_depend>
+
+  <!-- 骨架阶段不声明 rosidl / 消息依赖；首个已评审契约落地后再补充。 -->
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

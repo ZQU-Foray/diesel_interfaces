@@ -4,8 +4,8 @@
 都不会执行——那是「第一条消息落地时才第一次运行」的代码。本文件用
 `tests/fixtures/sample.yaml` 把它提前覆盖，并锁住每一条生成期校验规则。
 
-生成物本身在 CI 里由 `tests/lower_link_test.cpp` 单独验证（gen-check 作业编译并运行），
-它测的是**真实那份**生成物；本文件测的是生成器。
+生成物本身由 `tests/lower_link_test.cpp` 单独验证（当前 CI 无 gen-check 作业，
+未编译运行该 C++ 测试），它测的是**真实那份**生成物；本文件测的是生成器。
 """
 
 from __future__ import annotations

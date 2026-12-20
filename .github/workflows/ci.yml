@@ -25,7 +25,8 @@ jobs:
       lint-c-format-run: |
         # 只检查手写代码。generated/ 由 scripts/gen_lower_link.py 产出，
         # 对它跑 clang-format 会因**版本差异**在本地与 CI 之间产生不一致输出，
-        # 进而让 gen-check 变成 flaky。生成器保证输出确定即可，格式不是契约。
+        # 因此这里排除 generated/；生成器保证输出确定即可，格式不是契约。
+        # 当前没有 gen-check 作业，生成物需手动重生成并核对。
         find . \( -name '*.c' -o -name '*.h' -o -name '*.cpp' -o -name '*.hpp' \) \
           -not -path './.git/*' -not -path './generated/*' -print0 | \
           xargs -0 -r clang-format --dry-run --Werror
