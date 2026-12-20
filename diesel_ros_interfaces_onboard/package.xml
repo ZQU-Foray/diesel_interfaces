@@ -3,7 +3,7 @@
 <package format="3">
   <name>diesel_ros_interfaces_onboard</name>
   <version>0.0.0</version>
-  <description>机内跨包公共 ROS 2 接口（onboard 域）；含视觉 → 决策目标态势 VisionTargetArray / VisionTarget。</description>
+  <description>机内跨包公共 ROS 2 接口（onboard 域）；含视觉目标态势 VisionTargetArray / VisionTarget 与视觉内部观测 VisionObservationArray / VisionObservation。</description>
 
   <maintainer email="2077987156@qq.com">RyanZ</maintainer>
   <license>Proprietary</license>

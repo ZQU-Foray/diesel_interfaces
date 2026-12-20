@@ -9,6 +9,7 @@
 
 - `msg/VisionTarget.msg`：单条目标轨迹（`track_id / target_type / armor_color / position / velocity / confidence / track_state`）。
 - `msg/VisionTargetArray.msg`：目标态势数组（`std_msgs/Header header` + `VisionTarget[] targets`）。
+- `msg/VisionObservation.msg` / `msg/VisionObservationArray.msg`：前端 → 后端逐帧观测（内部契约，`vision/observations`）。
 - `package.xml` / `CMakeLists.txt`：接入 `rosidl_generate_interfaces`，依赖 `std_msgs`、`geometry_msgs`；包身份仍为 `diesel_ros_interfaces_onboard`。
 - `README.md`：本说明。
 
@@ -16,7 +17,7 @@
 
 ## 目标职责与边界
 
-- `VisionTargetArray` / `VisionTarget` 来自 #21：生产者视觉后端、消费者决策；后续新增类型仍需按 `foray_docs/interface_contract.md` 评审。
+- `VisionTargetArray` / `VisionTarget` 来自 #21：生产者视觉后端、消费者决策；`VisionObservationArray` / `VisionObservation` 为视觉内部前端 → 后端契约。后续新增类型仍需按 `foray_docs/interface_contract.md` 评审。
 - 生成类型路径为 `diesel_ros_interfaces_onboard::msg::<Type>`（rosidl 自动生成，不套用 `diesel::` 别名）；若含手写 C++，公开命名空间为 `diesel::ros::interfaces::onboard`，公开头文件根为 `include/diesel/ros/interfaces/onboard/`。
 - 可依赖 `diesel_proto_*`；依赖方向只能是 `ros → proto`（D14）。
 - 字段的语义、单位、坐标系、取值范围、缺失表示与版本兼容由契约源与评审记录定义；本 README 不是契约。

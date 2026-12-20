@@ -9,6 +9,8 @@ find_package(geometry_msgs REQUIRED)
 rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/VisionTarget.msg"
   "msg/VisionTargetArray.msg"
+  "msg/VisionObservation.msg"
+  "msg/VisionObservationArray.msg"
   DEPENDENCIES std_msgs geometry_msgs
 )
 
