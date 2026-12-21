@@ -41,7 +41,8 @@
 │       ├── VisionTarget.msg
 │       ├── VisionTargetArray.msg
 │       ├── VisionObservation.msg
-│       └── VisionObservationArray.msg
+│       ├── VisionObservationArray.msg
+│       └── AutonomyIntent.msg
 ├── diesel_ros_interfaces_robolink/    ROS 2 接口包骨架（robolink 域）
 │   ├── package.xml
 │   ├── CMakeLists.txt

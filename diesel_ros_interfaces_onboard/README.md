@@ -10,6 +10,7 @@
 - `msg/VisionTarget.msg`：单条目标轨迹（`track_id / target_type / armor_color / position / velocity / confidence / track_state`）。
 - `msg/VisionTargetArray.msg`：目标态势数组（`std_msgs/Header header` + `VisionTarget[] targets`）。
 - `msg/VisionObservation.msg` / `msg/VisionObservationArray.msg`：前端 → 后端逐帧观测（内部契约，`vision/observations`）。
+- `msg/AutonomyIntent.msg`：决策 → 视觉后端哨兵壳的策略意图（`autonomy/intent`）。
 - `package.xml` / `CMakeLists.txt`：接入 `rosidl_generate_interfaces`，依赖 `std_msgs`、`geometry_msgs`；包身份仍为 `diesel_ros_interfaces_onboard`。
 - `README.md`：本说明。
 

@@ -17,11 +17,11 @@ Diesel 2027 接口契约仓库：仓根作为容器，按代码职能承载目�
 | **目标** | 已裁决的规划，尚未落地或尚未完整落地 |
 | **历史** | 已退役或被取代，仅通过 Git 历史追溯 |
 
-本仓当前已有按 #21 定稿的视觉目标态势与内部观测消息（`VisionTargetArray` / `VisionObservationArray`）；其余目标包仍为骨架。
+本仓当前已有按 #21/#25 定稿的视觉目标态势、内部观测与决策意图消息；其余目标包仍为骨架。
 
 ## 快速开始
 
-> 当前 `diesel_ros_interfaces_onboard` 已定义视觉目标态势与内部观测消息；其余两包仍为骨架，本仓不提供可运行节点。
+> 当前 `diesel_ros_interfaces_onboard` 已定义视觉目标态势、内部观测与 `AutonomyIntent` 决策意图消息；其余两包仍为骨架，本仓不提供可运行节点。
 
 ```bash
 # 1. 拉取
@@ -57,7 +57,7 @@ colcon build --symlink-install \
 
 | 包 | family / role / domain | 状态 | 职责 |
 |---|---|---|---|
-| [`diesel_ros_interfaces_onboard`](diesel_ros_interfaces_onboard/README.md) | `ros` / `interfaces` / `onboard` | 已含 `VisionTargetArray` / `VisionTarget` 与 `VisionObservationArray` / `VisionObservation`（#21 定稿） | 机内跨包公共 ROS 2 接口（onboard 域）目标落点 |
+| [`diesel_ros_interfaces_onboard`](diesel_ros_interfaces_onboard/README.md) | `ros` / `interfaces` / `onboard` | 已含 `VisionTargetArray`、`VisionObservationArray`、`AutonomyIntent`（#21/#25 定稿） | 机内跨包公共 ROS 2 接口（onboard 域）目标落点 |
 | [`diesel_ros_interfaces_robolink`](diesel_ros_interfaces_robolink/README.md) | `ros` / `interfaces` / `robolink` | 骨架：未发布，无 msg/srv/action、无字段 | RoboLink 相关 ROS 2 接口（robolink 域）目标落点 |
 | [`diesel_proto_codec_robolink`](diesel_proto_codec_robolink/README.md) | `proto` / `codec` / `robolink` | 骨架：未发布，无编解码实现、无字段 | RoboLink 协议编解码目标落点 |
 
@@ -65,7 +65,7 @@ colcon build --symlink-install \
 
 ## 接口
 
-当前 `diesel_ros_interfaces_onboard` 已定义 `VisionTargetArray` / `VisionTarget` 与 `VisionObservationArray` / `VisionObservation`；其余两包仍未定义 msg/srv/action。以下为本仓承载的协议候选与目标接口规划。
+当前 `diesel_ros_interfaces_onboard` 已定义 `VisionTargetArray`、`VisionObservationArray`、`AutonomyIntent`；其余两包仍未定义 msg/srv/action。以下为本仓承载的协议候选与目标接口规划。
 
 ### 现状（候选）
 
