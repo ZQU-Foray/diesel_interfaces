@@ -11,6 +11,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/VisionTargetArray.msg"
   "msg/VisionObservation.msg"
   "msg/VisionObservationArray.msg"
+  "msg/AutonomyIntent.msg"
   DEPENDENCIES std_msgs geometry_msgs
 )
 
