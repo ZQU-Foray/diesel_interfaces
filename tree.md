@@ -1,6 +1,6 @@
 # 目录结构说明
 
-> 状态截至 2026-12-19（Phase 2；基线为 `origin/dev` `448ba54` 切出的 `feat/interfaces-phase2`）。
+> 状态截至 2026-12-24（Phase 2 收尾；`origin/dev` `91e061c`；Phase 2 分支已通过 PR #23 合入；下文集成前证据以 2026-12-19 为界）。
 > 仓根为容器，三包为 D17 目标包名骨架；旧视觉契约按 D02 退出在役，不在本树中保留。
 
 ## 目录结构
@@ -11,7 +11,7 @@
 ├── AGENTS.md                AI 协作规范
 ├── plan.md                  开发计划、进度与候选处置建议
 ├── decision.md              关键工程决策日志（含退役留痕）
-├── PR_DRAFT.md              dev PR 草案（标题、正文、验证与待确认；仅本地，未推送）
+├── PR_DRAFT.md              Phase 2 PR 草案（2026-12-19 本地草案；PR #23 已于 2026-12-20 合入 `dev`）
 ├── phase2-evidence.md       Phase 2 证据归档（分支清点、验证记录与 Phase 3 移交）
 ├── tree.md                  本文件
 ├── CODEOWNERS               Review 自动分派
@@ -57,7 +57,7 @@
 ## 已不在本树（仅历史）
 
 - 旧视觉前后端契约的 `protocol/vision.md`、`protocol/vision.yaml`、`scripts/gen_vision.py`、`generated/vision.hpp`、`generated/vision_table.md`、`generated/msg/{GimbalCommand,Observation,ObservationArray,TrackedTarget,WorldSnapshot}.msg`、`tests/test_gen_vision.py`、`tests/vision_test.cpp` 按 D02/D06 退出在役；仓内不保留归档副本，仅 Git 历史可追溯。
-- 退役全流程（D06 下游确认等）尚未完成；这里描述的是本分支在役文件范围，不是“退役完成”声明。
+- 退役全流程（D06 下游确认等）尚未完成；这里描述的是本仓在役文件范围，不是“退役完成”声明。
 
 ## 记录约束
 
