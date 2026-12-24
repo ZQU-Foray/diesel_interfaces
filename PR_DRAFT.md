@@ -1,6 +1,6 @@
 # PR 草案：Phase 2 隔离基线、三包骨架与旧视觉在役退役
 
-> **状态（2026-12-24 收尾更新）**：本文是 2026-12-19 的本地 PR 草案与历史记录；[PR #23](https://github.com/ZQU-Foray/diesel_interfaces/pull/23) 已于 2026-12-20 合入 `dev`（merge `91e061c`；8 个提交、32 个文件；1 APPROVED；CI run 50493665588 四个 job 通过）。原文“尚未 push、尚未创建远端 PR”是 2026-12-19 当时状态，现已过时。2026-12-24 收尾仅做本地提交，不创建新 PR；后续远端操作（推送、评论、建 PR）仍须用户明确确认。
+> **状态（2026-12-24 合并后回读）**：本文是 2026-12-19 的本地 PR 草案与历史记录；[PR #23](https://github.com/ZQU-Foray/diesel_interfaces/pull/23) 已于 2026-12-20 合入 `dev`（merge `91e061c`；8 个提交、32 个文件；1 APPROVED；CI run 50493665588 四个 job 通过）。原文“尚未 push、尚未创建远端 PR”是 2026-12-19 当时状态，现已过时。收尾文档已由 [PR #26](https://github.com/ZQU-Foray/diesel_interfaces/pull/26) 合入 `dev`（merge `8f61fae`，2026-12-24）；PR #7 已合入 `dev`（merge `fe4a1bb`，2026-12-24）；当前状态见 `plan.md`。
 > **标题**：`chore: 建立 Phase 2 隔离基线、三包骨架与治理文档并移除旧视觉在役文件`
 > **目标分支**：`dev`
 > **源分支**：`feat/interfaces-phase2`（本地，基于 `origin/dev` `448ba545d91d8dc08d6531b22d3290c78dc2f335`）
@@ -82,4 +82,4 @@
 - [x] 旧树与 refs 保全复核通过
 - [x] 推送 `feat/interfaces-phase2`——已完成：[PR #23](https://github.com/ZQU-Foray/diesel_interfaces/pull/23)（2026-12-20 合入 `dev`，merge `91e061c`）
 - [x] 创建 PR → `dev`——已完成：[PR #23](https://github.com/ZQU-Foray/diesel_interfaces/pull/23)；8 个提交、32 个文件；CI run 50493665588 四个 job 通过
-- [x] 2026-12-24 收尾：仅在本地 `docs/phase2-closeout-status` 修订收尾文档，未 push、未评论、未建 PR；远端操作待用户确认
+- [x] 2026-12-24 收尾：在 `docs/phase2-closeout-status` 修订收尾文档，后由 [PR #26](https://github.com/ZQU-Foray/diesel_interfaces/pull/26) 合入 `dev`（merge `8f61fae`，2026-12-24）

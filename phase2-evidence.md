@@ -1,9 +1,9 @@
 # Phase 2 交付证据（diesel_interfaces#22）
 
-> 记录时间：2026-12-19（Asia/Shanghai）；2026-12-24 收尾注记：PR #23 已于 2026-12-20 合入 `dev`（merge `91e061c`；8 个提交、32 个文件；1 APPROVED；CI run 50493665588 四个 job 通过）。本文以下为 2026-12-19 的本地交付证据与历史记录；过时的“尚未推送/远端 CI 未运行”标注见各节注记。
-> 基线：2026-12-19 集成前 `origin/dev` `448ba545d91d8dc08d6531b22d3290c78dc2f335`，从该提交切出 `feat/interfaces-phase2`；当前（2026-12-24）`origin/dev` 为 `91e061c5398f57f2ae580a8788e70f4056dac154`（PR #23 merge）。
+> 记录时间：2026-12-19（Asia/Shanghai）；2026-12-24 收尾注记：PR #23 已于 2026-12-20 合入 `dev`（merge `91e061c`；8 个提交、32 个文件；1 APPROVED；CI run 50493665588 四个 job 通过）；收尾文档已由 [PR #26](https://github.com/ZQU-Foray/diesel_interfaces/pull/26) 合入 `dev`（merge `8f61fae`，2026-12-24）；PR #7 已合入 `dev`（merge `fe4a1bb`，2026-12-24）。本文以下为 2026-12-19 的本地交付证据与历史记录；过时的“尚未推送/远端 CI 未运行”标注见各节注记。
+> 基线：2026-12-19 集成前 `origin/dev` `448ba545d91d8dc08d6531b22d3290c78dc2f335`，从该提交切出 `feat/interfaces-phase2`；当前（2026-12-24 合并后回读）`origin/dev` 为 `8f61fae`（收尾 PR #26 merge；此前 PR #23 merge 为 `91e061c5398f57f2ae580a8788e70f4056dac154`）。
 > 依据公告：<https://github.com/ZQU-Foray/diesel_interfaces/issues/22#issuecomment-7866386761>（公告正文不在本仓逐字复制；以下校正事实以该链接与任务分派为准）；收尾评论：<https://github.com/ZQU-Foray/diesel_interfaces/issues/22#issuecomment-7867210337>。
-> 范围：全部写入仅在 `/home/ryanz/Projects/diesel_interfaces-phase2`；旧树与其他仓只读；集成成员未执行 push、建远端 PR、删分支、prune、改写历史或远端评论。公告与收尾评论已由 Captain 按授权在 #22 发布（链接见上；仅 Captain 可发 #22 评论）；2026-12-19 时推送与创建 PR 待用户再次明确确认——后续已由 [PR #23](https://github.com/ZQU-Foray/diesel_interfaces/pull/23) 完成（2026-12-20 合入 `dev`）。2026-12-24 收尾只在本地 worktree 修订文档，未 push、未评论、未建 PR。
+> 范围：全部写入仅在 `/home/ryanz/Projects/diesel_interfaces-phase2`；旧树与其他仓只读；集成成员未执行 push、建远端 PR、删分支、prune、改写历史或远端评论。公告与收尾评论已由 Captain 按授权在 #22 发布（链接见上；仅 Captain 可发 #22 评论）；2026-12-19 时推送与创建 PR 待用户再次明确确认——后续已由 [PR #23](https://github.com/ZQU-Foray/diesel_interfaces/pull/23) 完成（2026-12-20 合入 `dev`）。2026-12-24 收尾文档已由 [PR #26](https://github.com/ZQU-Foray/diesel_interfaces/pull/26) 合入 `dev`（merge `8f61fae`）；收尾评论见 [Issue #22 评论 8033195227](https://github.com/ZQU-Foray/diesel_interfaces/issues/22#issuecomment-8033195227)。
 
 ## 1. 本地提交
 
@@ -31,12 +31,14 @@
 | ref | 位置 | tip | 相对 `origin/dev` 独有 | 状态 / 备注 | 负责人 | 处置 |
 |---|---|---|---|---|---|---|
 | `origin/chore/update-codeowners` | 远端 | `92f0c763f7cb560a4ae00abba2c0588af02a26f8` | 1 | PR #8 已合并；无实质未合并成果 | 待确认 | 保留远端旧线 |
-| `docs/robolink-status-accuracy` | 本地 + 远端 | `f238ab2a13d48956cafd916600547a8b70acb15c` | 1 | PR #7 OPEN；协议状态修正 1 个提交 | 待确认 | 保留，由负责人后续处理 PR #7 |
+| `docs/robolink-status-accuracy` | 本地 + 远端 | `f238ab2a13d48956cafd916600547a8b70acb15c` | 1 | 2026-12-19 时 PR #7 OPEN；2026-12-24 已合入 `dev`（merge `fe4a1bb`）；协议状态修正 1 个提交 | 待确认 | PR #7 处置已完成 |
 | `origin/feat/vision-contract` | 远端 | `0ed16a4d4d716fdb1e9d24c52baaeb0ab1d8707b` | 0 | PR #5 已合并 | 待确认 | 保留远端旧线 |
 | `feat/vision-contract-freeze` | 本地 + 远端 | `0c5e3d8d22d93cec982047fb5e01c31c1273c179` | 0 | PR #6 已合并 | 待确认 | 保留 |
 | `origin/feat/vision-msgs` | 远端 | `da374d46ad6e59beb82a42d14b064577d261b7ae` | 1 | 未发现对应 PR；旧视觉 ROS 打包试验，不继承 | 待确认 | 保留远端旧线 |
 | `feat/robolink-rebase` | 本地（旧树） | `bea6e7258ce05728ee77c42a70e236a58354d722` | 29（`--not --remotes` 28） | 无 PR；含旧 PR 草案 4 个提交，旧树只读保全 | 待确认 | 保留，不合并、不删除 |
 | `origin/feat/lower-link-protocol` | 仅本地残留跟踪引用（远端无此分支） | `9bd1e24f436dd5c7f338db42a0aafa6da4d22268` | 7 | 历史 PR #1 已合并、PR #3 已关闭；**禁止 prune** | 待确认 | 保留跟踪引用 |
+
+> 2026-12-24 合并后回读：`docs/robolink-status-accuracy` 的 [PR #7](https://github.com/ZQU-Foray/diesel_interfaces/pull/7) 已合入 `dev`（merge `fe4a1bb`）；本表其余状态为 2026-12-19 清点快照。
 
 其他核对：远端当前共有 7 个 heads（含 `dev` `448ba54` 与 `main` `4005096`）；本地 `dev` 为 `9235f49`（落后 `origin/dev` 4 个提交）。`origin/feat/lower-link-protocol` 经 `git ls-remote --heads origin feat/lower-link-protocol` 复核为空（0 行）。
 

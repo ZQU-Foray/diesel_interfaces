@@ -1,6 +1,6 @@
 # 开发计划
 
-> `feat/interfaces-phase2` 基于 `448ba54`；PR #23 已合入 `dev`（[PR #23](https://github.com/ZQU-Foray/diesel_interfaces/pull/23)，merge `91e061c`，2026-12-20；CI run 50493665588 四个 job 通过）。
+> `feat/interfaces-phase2` 基于 `448ba54`；PR #23 已合入 `dev`（[PR #23](https://github.com/ZQU-Foray/diesel_interfaces/pull/23)，merge `91e061c`，2026-12-20；CI run 50493665588 四个 job 通过）；收尾 PR #26 已合入 `dev`（[PR #26](https://github.com/ZQU-Foray/diesel_interfaces/pull/26)，merge `8f61fae`，2026-12-24）；PR #7 已合入 `dev`（[PR #7](https://github.com/ZQU-Foray/diesel_interfaces/pull/7)，merge `fe4a1bb`，2026-12-24）。
 > 发布前状态与授权公告见交付快照；下文原集成记录以 `27e0579` 为界，是 2026-12-19 的集成历史，合并与 CI 记录见 [PR #23](https://github.com/ZQU-Foray/diesel_interfaces/pull/23) 与 [CI run 50493665588](https://github.com/ZQU-Foray/diesel_interfaces/actions/runs/50493665588)。
 > - 公告：<https://github.com/ZQU-Foray/diesel_interfaces/issues/22#issuecomment-7866386761>
 > - 收尾：<https://github.com/ZQU-Foray/diesel_interfaces/issues/22#issuecomment-7867210337>
@@ -68,17 +68,17 @@
 
 ## 当前 Agent State
 
-MERGED / 收尾中——PR #23 已于 2026-12-20 合入 `dev`（merge `91e061c`；8 个提交；1 APPROVED，`taozibb23`，2026-12-20T02:17:10Z；CI run 50493665588 四个 job 全绿：`cxx / lint-c`、`lint-python / lint-python`、`ros2 / build-ros2`、`test-python / test-python`；`gh pr view` 记录 changedFiles=32）。合并前 Humble 本地验证：`colcon build` 三包成功，`colcon test --return-code-on-test-failure` 通过，`colcon test-result --all` 4 条结果零错误、失败、跳过，`python3 -m pytest tests -q` 22 passed。
+MERGED / 收尾文档已合入——PR #23 已于 2026-12-20 合入 `dev`（merge `91e061c`；8 个提交；1 APPROVED，`taozibb23`，2026-12-20T02:17:10Z；CI run 50493665588 四个 job 全绿：`cxx / lint-c`、`lint-python / lint-python`、`ros2 / build-ros2`、`test-python / test-python`；`gh pr view` 记录 changedFiles=32）；收尾 PR #26 已合入 `dev`（merge `8f61fae`，2026-12-24）；PR #7 已合入 `dev`（merge `fe4a1bb`，2026-12-24）。合并前 Humble 本地验证：`colcon build` 三包成功，`colcon test --return-code-on-test-failure` 通过，`colcon test-result --all` 4 条结果零错误、失败、跳过，`python3 -m pytest tests -q` 22 passed。
 
 历史：PR #23 首次 ROS CI 曾因零测试失败；接入包身份测试后本地通过；PR #23 合并时远端 CI 四个 job 已通过，不再存在“待远端复验”。
 
-当前实际待办（2026-12-24 收尾复核）：
+当前实际待办（2026-12-24 合并后回读）：
 
-- D06 下游确认及组织记录仍未完成：`diesel_interfaces` 仓内旧视觉在役文件已随 PR #23 移除；平台/装配/裁判等下游确认、跨仓文档/规划清理、旧分支引用清理与组织记录未完成；视觉停止旧引用时间未给出；#21 目标态势接口仍开放。整体状态保持“退役中”，不得宣称退役完成。
-- D04 旧分支：7 条旧线无负责人/备份确认回复；一律保留、不删除、不改写历史。`feat/autonomy-intent`（4 提交，无 PR）与 `feat/vision-target-messages`（7 提交，PR #24）是 PR #23 之后的新增线，不在旧线清单。
-- PR #7 仍开放且内容仍适用（`origin/dev` 的 `protocol/robolink.md` §9 仍为旧文本）；Issue #15 保持开放。
-- Issue #22 收尾评论已备本地草稿，发布待用户确认（未评论、未关闭）。
-- 后续跟踪 Issue：拟拆分 D04 旧分支确认、D06 下游确认与跨仓清理、PR #7 处置、CI gen-check（#15）等跟踪项，待用户确认。
+- D06 下游确认及组织记录仍未完成：`diesel_interfaces` 仓内旧视觉在役文件已随 PR #23 移除；平台/装配/裁判等下游确认、跨仓文档/规划清理、旧分支引用清理与组织记录未完成；视觉停止旧引用时间未给出；#21 目标态势接口仍开放。整体状态保持“退役中”，不得宣称退役完成；跟踪：[#28](https://github.com/ZQU-Foray/diesel_interfaces/issues/28)。
+- D04 旧分支：7 条旧线无负责人/备份确认回复；其中 PR #7（head `docs/robolink-status-accuracy`）已合入 `dev`（merge `fe4a1bb`，2026-12-24）；其余旧线一律保留、不删除、不改写历史。`feat/autonomy-intent`（4 提交，无 PR）与 `feat/vision-target-messages`（7 提交，PR #24）是 PR #23 之后的新增线，不在旧线清单；跟踪：[#27](https://github.com/ZQU-Foray/diesel_interfaces/issues/27)。
+- PR #7 已合入 `dev`（merge `fe4a1bb`，2026-12-24）；Issue #15 保持开放。
+- 收尾 PR #26 已合入 `dev`（merge `8f61fae`，2026-12-24）；Issue #22 收尾评论已发布（[评论 8033195227](https://github.com/ZQU-Foray/diesel_interfaces/issues/22#issuecomment-8033195227)）。
+- 后续跟踪 Issue：#27（D04 旧分支确认）与 #28（D06 下游确认与跨仓清理）已创建；#15（CI gen-check）与 #21 保持开放。
 
 评审记录（2026-12-19 集成历史）：首轮 F1–F4 修正提交类型、裁判协议状态、校验注释和进度；第二轮 F5–F6 修正提交范围与注释拆分，第三轮确认已修复。第三轮 F7–F8 修正过期状态与漏计本文件的问题：集成前 `git status --short -uall` 实测 8 项修改（5 份文档、3 处测试及 CI 文件）、12 项删除、9 个新增文件。t11 失败记录保留在任务历史，不计入通过记录。t13 独立收尾验收通过（只读复核 F1–F8 全部关闭、计数相符、D06/CI 未虚报、测试与构建证据可信）；t7 完成本地集成与最终复核；t14 仅做最终文档补证（公告/权限与提交快照），不改实现；详见 `phase2-evidence.md`。
 
