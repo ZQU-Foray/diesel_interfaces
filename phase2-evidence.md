@@ -1,9 +1,9 @@
 # Phase 2 交付证据（diesel_interfaces#22）
 
-> 记录时间：2026-12-19（Asia/Shanghai）。
-> 基线：最新 `origin/dev` `448ba545d91d8dc08d6531b22d3290c78dc2f335`，从该提交切出 `feat/interfaces-phase2`。
+> 记录时间：2026-12-19（Asia/Shanghai）；2026-12-24 收尾注记：PR #23 已于 2026-12-20 合入 `dev`（merge `91e061c`；8 个提交、32 个文件；1 APPROVED；CI run 50493665588 四个 job 通过）。本文以下为 2026-12-19 的本地交付证据与历史记录；过时的“尚未推送/远端 CI 未运行”标注见各节注记。
+> 基线：2026-12-19 集成前 `origin/dev` `448ba545d91d8dc08d6531b22d3290c78dc2f335`，从该提交切出 `feat/interfaces-phase2`；当前（2026-12-24）`origin/dev` 为 `91e061c5398f57f2ae580a8788e70f4056dac154`（PR #23 merge）。
 > 依据公告：<https://github.com/ZQU-Foray/diesel_interfaces/issues/22#issuecomment-7866386761>（公告正文不在本仓逐字复制；以下校正事实以该链接与任务分派为准）；收尾评论：<https://github.com/ZQU-Foray/diesel_interfaces/issues/22#issuecomment-7867210337>。
-> 范围：全部写入仅在 `/home/ryanz/Projects/diesel_interfaces-phase2`；旧树与其他仓只读；集成成员未执行 push、建远端 PR、删分支、prune、改写历史或远端评论。公告与收尾评论已由 Captain 按授权在 #22 发布（链接见上；仅 Captain 可发 #22 评论）；推送与创建 PR 须用户再次明确确认。
+> 范围：全部写入仅在 `/home/ryanz/Projects/diesel_interfaces-phase2`；旧树与其他仓只读；集成成员未执行 push、建远端 PR、删分支、prune、改写历史或远端评论。公告与收尾评论已由 Captain 按授权在 #22 发布（链接见上；仅 Captain 可发 #22 评论）；2026-12-19 时推送与创建 PR 待用户再次明确确认——后续已由 [PR #23](https://github.com/ZQU-Foray/diesel_interfaces/pull/23) 完成（2026-12-20 合入 `dev`）。2026-12-24 收尾只在本地 worktree 修订文档，未 push、未评论、未建 PR。
 
 ## 1. 本地提交
 
@@ -19,8 +19,8 @@
 
 - 基线：`448ba54`；前 6 个提交构成集成快照 `7c97643`，`feat/interfaces-phase2` 相对 `origin/dev` 领先 6、落后 0；其后第 7 个提交为本次 t14 文档补证（提交后领先 7、落后 0）。
 - 提交类型按组织 Conventional Commits；文档/构建/测试类无贴切 scope，故省略 scope。
-- 集成快照提交后工作树 clean；本次文档补证提交后再次复核 `git status --short -uall` 无输出。第 7 个提交自身的哈希不在本文件自引，提交后由 `git log -1 -- phase2-evidence.md` 读取。
-- 变更范围：5 份文档、3 处测试/CI 文件、12 项旧视觉删除、9 个三包新增文件、2 个交付文档；无其他文件。第 7 项仅修订 3 份文档，不新增文件。
+- 集成快照提交后工作树 clean；本次文档补证提交后再次复核 `git status --short -uall` 无输出。第 7 个提交自身的哈希不在本文件自引，提交后由 `git log -1 -- phase2-evidence.md` 读取（最终为 `27e0579`）。PR #23 还包含第 8 个提交 `1c23d82`（`test: 将 ROS 接口包身份校验接入 colcon 测试门禁`，新增 `tests/test_package_layout.py` 并调整三包测试接入），故 PR 共 8 个提交、32 个文件（`gh pr view` changedFiles=32）。
+- 变更范围（2026-12-19 集成快照）：5 份文档、3 处测试/CI 文件、12 项旧视觉删除、9 个三包新增文件、2 个交付文档；第 7 项仅修订 3 份文档，不新增文件。PR #23 第 8 个提交另新增 `tests/test_package_layout.py` 并调整三包测试接入，合计 32 个文件。
 
 ## 2. 旧分支清点（脱敏）
 
@@ -92,15 +92,15 @@
 
 ## 5. 遗留与待确认
 
-- **D06**：本分支在役文件移除已完成，但 D06 下游确认、组织记录与全量迁移尚未完成；整体保持“退役中/未完成”，不得宣称退役完成。
+- **D06**：PR #23 已完成本仓在役文件移除，但移除早于 E1 要求的下游确认链闭合（平台/装配/裁判等下游未确认）；D06 下游确认、跨仓清理、组织记录与全量迁移尚未完成；整体保持“退役中/未完成”，不得宣称退役完成。
 - **#15**：`scripts/gen_lower_link.py:15` 与 `protocol/lower_link.yaml:8` 的旧注释未改；补生成器 `--check` 与 CI gen-check 门禁待另行评审。
 - **#20**：2027 裁判协议版本、官方消息清单与消费者待确认；`V1.7.0 (20241225)` 仅为仓内旧记录版本。确认后需同步 `foray_docs`（`algorithm_structure.md` 仍钉 V1.7.0、2027 追溯矩阵需更新），本仓不直接改该仓。
 - **lower_link / robolink 候选**：`lower_link` 消息表待算法组 + 电控组填写；`robolink` v0.2 三个待裁决点（帧层归属/时间戳/消息号分段）未决；是否及如何迁入 `diesel_proto_codec_robolink` / `diesel_ros_interfaces_robolink` 仅作建议，未批准、未冻结、未迁移。
 - **跨组待确认**：周期与超时/失效阈值权威落点、`frame_id` 是否采用与表示、下位机绝对时间来源。
 - **旧分支**：6 条旧线 + 1 条残留跟踪引用的归属/清理待负责人确认；本阶段不删、不 prune、不 push。
 - **#22 评论**：公告与收尾评论由 Captain 按授权发布（链接见文件头）；仅 Captain 可发 #22 评论，集成成员未直接发表评论。
-- **PR**：`PR_DRAFT.md` 仅为本地草案；推送分支与创建目标为 `dev` 的远端 PR 尚未执行；推送与创建 PR 须用户再次明确确认，由 Captain/负责人执行。
-- **CI**：远端 CI 未运行，不声称绿灯；本机 `rosdep` 未初始化，未运行 rosdep，`README.md` 也未声称已验证 rosdep install。
+- **PR（2026-12-19 状态）**：`PR_DRAFT.md` 当时仅为本地草案，推送分支与创建目标为 `dev` 的 PR 待用户再次确认；后续已由 [PR #23](https://github.com/ZQU-Foray/diesel_interfaces/pull/23) 完成（2026-12-20 合入 `dev`，merge `91e061c`；8 个提交、32 个文件；1 APPROVED）。
+- **CI（2026-12-19 状态）**：当时远端 CI 未运行，不声称绿灯；最终 [run 50493665588](https://github.com/ZQU-Foray/diesel_interfaces/actions/runs/50493665588) 四个 job 通过（`cxx / lint-c`、`lint-python / lint-python`、`ros2 / build-ros2`、`test-python / test-python`），仍不声称有自动 gen-check。本机 `rosdep` 未初始化，未运行 rosdep，`README.md` 也未声称已验证 rosdep install。
 - **其他仓**：残留文本引用由各仓负责人后续处理，本次未修改任何其他仓。
 
 ## 6. Phase 3 移交清单
@@ -113,6 +113,6 @@
 - [ ] 待 #20 确认后同步 `foray_docs`（`algorithm_structure.md` 与 2027 追溯矩阵），并决定裁判系统消息入库
 - [ ] 完成 D06 下游确认与组织记录，更新旧视觉退役状态
 - [ ] 确认旧分支负责人与处置（含 PR #7、#15 Issue、残留跟踪引用禁止 prune）
-- [ ] 复核并清理其他仓残留引用（视觉后端/导航/元仓/组织仓审计证据等）
-- [ ] 经用户再次明确确认后，由 Captain/负责人推送 `feat/interfaces-phase2` 并按 `PR_DRAFT.md` 创建目标为 `dev` 的 PR，记录 PR 编号与 CI 结果
+- [ ] 复核并清理其他仓残留引用（视觉后端/导航/元仓/组织仓审计证据等；截至 2026-12-24 仍未完成）
+- [x] 经用户再次明确确认后，由 Captain/负责人推送 `feat/interfaces-phase2` 并按 `PR_DRAFT.md` 创建目标为 `dev` 的 PR，记录 PR 编号与 CI 结果——已完成：[PR #23](https://github.com/ZQU-Foray/diesel_interfaces/pull/23)（2026-12-20 合入 `dev`，merge `91e061c`；8 个提交、32 个文件；CI run 50493665588 四个 job 通过）
 - [ ] 保持 Phase 2 的 `t11` 失败记录与 `t13` 验收记录可追溯，不将未完成事项改写为已完成

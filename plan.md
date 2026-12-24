@@ -1,7 +1,7 @@
 # 开发计划
 
-> `feat/interfaces-phase2` 基于 `448ba54`，已发布并创建 [PR #23](https://github.com/ZQU-Foray/diesel_interfaces/pull/23) → `dev`。
-> 发布前状态与授权公告见交付快照；下文原集成记录以 `27e0579` 为界。
+> `feat/interfaces-phase2` 基于 `448ba54`；PR #23 已合入 `dev`（[PR #23](https://github.com/ZQU-Foray/diesel_interfaces/pull/23)，merge `91e061c`，2026-12-20；CI run 50493665588 四个 job 通过）。
+> 发布前状态与授权公告见交付快照；下文原集成记录以 `27e0579` 为界，是 2026-12-19 的集成历史，合并与 CI 记录见 [PR #23](https://github.com/ZQU-Foray/diesel_interfaces/pull/23) 与 [CI run 50493665588](https://github.com/ZQU-Foray/diesel_interfaces/actions/runs/50493665588)。
 > - 公告：<https://github.com/ZQU-Foray/diesel_interfaces/issues/22#issuecomment-7866386761>
 > - 收尾：<https://github.com/ZQU-Foray/diesel_interfaces/issues/22#issuecomment-7867210337>
 > 规范以 `foray_docs` 为准，本文件只记录本仓计划与待确认项。
@@ -68,9 +68,19 @@
 
 ## 当前 Agent State
 
-VERIFYING——PR #23 首次 ROS CI 因零测试失败。接入包身份测试后，Humble 本地 `colcon build` 三包成功，`colcon test --return-code-on-test-failure` 通过；`colcon test-result --all` 报 4 条结果（两包各一条 CTest 和一条 xUnit，零错误、失败、跳过），`python3 -m pytest tests -q` 22 passed。待远端复验；D06 下游确认及组织记录仍未完成。
+MERGED / 收尾中——PR #23 已于 2026-12-20 合入 `dev`（merge `91e061c`；8 个提交；1 APPROVED，`taozibb23`，2026-12-20T02:17:10Z；CI run 50493665588 四个 job 全绿：`cxx / lint-c`、`lint-python / lint-python`、`ros2 / build-ros2`、`test-python / test-python`；`gh pr view` 记录 changedFiles=32）。合并前 Humble 本地验证：`colcon build` 三包成功，`colcon test --return-code-on-test-failure` 通过，`colcon test-result --all` 4 条结果零错误、失败、跳过，`python3 -m pytest tests -q` 22 passed。
 
-评审记录：首轮 F1–F4 修正提交类型、裁判协议状态、校验注释和进度；第二轮 F5–F6 修正提交范围与注释拆分，第三轮确认已修复。第三轮 F7–F8 修正过期状态与漏计本文件的问题：集成前 `git status --short -uall` 实测 8 项修改（5 份文档、3 处测试及 CI 文件）、12 项删除、9 个新增文件。t11 失败记录保留在任务历史，不计入通过记录。t13 独立收尾验收通过（只读复核 F1–F8 全部关闭、计数相符、D06/CI 未虚报、测试与构建证据可信）；t7 完成本地集成与最终复核；t14 仅做最终文档补证（公告/权限与提交快照），不改实现；详见 `phase2-evidence.md`。
+历史：PR #23 首次 ROS CI 曾因零测试失败；接入包身份测试后本地通过；PR #23 合并时远端 CI 四个 job 已通过，不再存在“待远端复验”。
+
+当前实际待办（2026-12-24 收尾复核）：
+
+- D06 下游确认及组织记录仍未完成：`diesel_interfaces` 仓内旧视觉在役文件已随 PR #23 移除；平台/装配/裁判等下游确认、跨仓文档/规划清理、旧分支引用清理与组织记录未完成；视觉停止旧引用时间未给出；#21 目标态势接口仍开放。整体状态保持“退役中”，不得宣称退役完成。
+- D04 旧分支：7 条旧线无负责人/备份确认回复；一律保留、不删除、不改写历史。`feat/autonomy-intent`（4 提交，无 PR）与 `feat/vision-target-messages`（7 提交，PR #24）是 PR #23 之后的新增线，不在旧线清单。
+- PR #7 仍开放且内容仍适用（`origin/dev` 的 `protocol/robolink.md` §9 仍为旧文本）；Issue #15 保持开放。
+- Issue #22 收尾评论已备本地草稿，发布待用户确认（未评论、未关闭）。
+- 后续跟踪 Issue：拟拆分 D04 旧分支确认、D06 下游确认与跨仓清理、PR #7 处置、CI gen-check（#15）等跟踪项，待用户确认。
+
+评审记录（2026-12-19 集成历史）：首轮 F1–F4 修正提交类型、裁判协议状态、校验注释和进度；第二轮 F5–F6 修正提交范围与注释拆分，第三轮确认已修复。第三轮 F7–F8 修正过期状态与漏计本文件的问题：集成前 `git status --short -uall` 实测 8 项修改（5 份文档、3 处测试及 CI 文件）、12 项删除、9 个新增文件。t11 失败记录保留在任务历史，不计入通过记录。t13 独立收尾验收通过（只读复核 F1–F8 全部关闭、计数相符、D06/CI 未虚报、测试与构建证据可信）；t7 完成本地集成与最终复核；t14 仅做最终文档补证（公告/权限与提交快照），不改实现；详见 `phase2-evidence.md`。
 
 ## Before Snapshot（集成前）
 
@@ -92,7 +102,7 @@ base:         448ba54
 branch:       feat/interfaces-phase2
 commits:      集成快照 7c97643（0323696, 79b97e2, d73d132, 80d6b39, 71bf08f, 7c97643）+ t14 文档补证提交（本文件所在提交，不自引哈希）
 working tree: clean（补证提交后复核 `git status --short -uall` 无输出）
-remote:       发布前快照未推送；后续发布记录见页首。
+remote:       （2026-12-19 集成前）快照未推送；PR #23 已合入 `dev`（`91e061c`，2026-12-20），CI run 50493665588 四个 job 通过。
 handoff:      PR_DRAFT.md（目标 dev）、phase2-evidence.md（分支清点、验证、Phase 3 移交）
 
 ## 模糊点与待确认项
@@ -100,7 +110,7 @@ handoff:      PR_DRAFT.md（目标 dev）、phase2-evidence.md（分支清点、
 - 本仓接口尚未评审冻结，任务清单为方向性的；落地顺序以 `foray_docs/algorithm_structure.md` §9 演进阶段与各 RFC 结论为准
 - 三包仅建立骨架与状态说明；首次消息/字段需经 `interface_contract.md` 准入评审
 - 旧视觉退役的 D06 下游确认与全量迁移未完成；本分支移除在役文件不等于退役全流程完成
-- 不得声称 CI 绿灯或有自动 gen-check；验证以实际命令与证据为准
+- 不得声称有自动 gen-check；CI 结果以实际 run 为准（PR #23 run 50493665588 四个 job 通过）
 
 ## Vector Backend Status
 
@@ -112,6 +122,8 @@ Initialization: 2026-02-19
 Commit: 448ba54
 
 ## Acceptance Criteria
+
+> 以下为 2026-12-19 本地集成快照的验收记录；PR #23 已于 2026-12-20 合并，合并与 CI 证据见页首。
 
 - [x] 三包骨架可被 `colcon build` 构建（无消息/字段/实现）——t4：`Summary: 3 packages finished`
 - [x] `python3 -m pytest tests/test_gen.py -q` 通过——t4：19 passed（t8 修订后复跑见验证证据）
