@@ -2,9 +2,20 @@ cmake_minimum_required(VERSION 3.16)
 project(diesel_ros_interfaces_onboard)
 
 find_package(ament_cmake REQUIRED)
+find_package(rosidl_default_generators REQUIRED)
+find_package(std_msgs REQUIRED)
+find_package(geometry_msgs REQUIRED)
 
-# 骨架阶段：尚无已评审的 msg/srv/action；不生成接口，不声明消息字段。
-# 后续按 foray_docs/interface_contract.md 评审通过后，再在此接入 rosidl 生成。
+rosidl_generate_interfaces(${PROJECT_NAME}
+  "msg/VisionTarget.msg"
+  "msg/VisionTargetArray.msg"
+  "msg/VisionObservation.msg"
+  "msg/VisionObservationArray.msg"
+  "msg/AutonomyIntent.msg"
+  DEPENDENCIES std_msgs geometry_msgs
+)
+
+ament_export_dependencies(rosidl_default_runtime)
 
 if(BUILD_TESTING)
     find_package(ament_cmake_pytest REQUIRED)

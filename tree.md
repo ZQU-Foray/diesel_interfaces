@@ -1,7 +1,7 @@
 # 目录结构说明
 
 > 状态截至 2026-12-19（Phase 2；基线为 `origin/dev` `448ba54` 切出的 `feat/interfaces-phase2`）。
-> 仓根为容器，三包为 D17 目标包名骨架；旧视觉契约按 D02 退出在役，不在本树中保留。
+> 仓根为容器，三包按 D17 目标包名管理；`diesel_ros_interfaces_onboard` 已含视觉消息，其余仍为骨架；旧视觉契约按 D02 退出在役，不在本树中保留。
 
 ## 目录结构
 
@@ -33,10 +33,16 @@
 │   ├── test_gen.py              生成器测试（CI 的 test-python 作业跑）
 │   ├── test_package_layout.py   三包身份与构建类型；两个 ROS 包分别通过 ament 注册
 │   └── fixtures/sample.yaml     生成器测试样例——非真实协议
-├── diesel_ros_interfaces_onboard/     ROS 2 接口包骨架（onboard 域）
+├── diesel_ros_interfaces_onboard/     ROS 2 接口包（onboard 域）
 │   ├── package.xml
 │   ├── CMakeLists.txt
-│   └── README.md                     包状态与边界说明
+│   ├── README.md                     包状态与边界说明
+│   └── msg/
+│       ├── VisionTarget.msg
+│       ├── VisionTargetArray.msg
+│       ├── VisionObservation.msg
+│       ├── VisionObservationArray.msg
+│       └── AutonomyIntent.msg
 ├── diesel_ros_interfaces_robolink/    ROS 2 接口包骨架（robolink 域）
 │   ├── package.xml
 │   ├── CMakeLists.txt
@@ -50,7 +56,7 @@
         └── ci.yml           CI 工作流（组织可复用工作流；当前无 gen-check 作业）
 ```
 
-> 三包当前无 `msg/`、`srv/`、`action/` 与字段定义；`diesel_proto_codec_robolink` 不依赖 ROS 2 运行时/ROS 消息。
+> `diesel_ros_interfaces_onboard` 已有 `VisionTarget*` / `VisionObservation*` 四个消息（#21 定稿）；其余两个包无 `msg/`、`srv/`、`action/` 与字段定义；`diesel_proto_codec_robolink` 不依赖 ROS 2 运行时/ROS 消息。
 > **禁止直接修改 `generated/` 下的任何文件**——改 `protocol/lower_link.yaml` 后运行 `python3 scripts/gen_lower_link.py` 并人工核对 `git diff`；当前生成器无 `--check`，CI 也未配置一致性检查。
 > `lower_link` 定义消息后，生成器会产出 `generated/msg/<Name>.msg`。`protocol/lower_link.*` 与 `protocol/robolink.md` 均为候选，不代表已评审冻结。
 
