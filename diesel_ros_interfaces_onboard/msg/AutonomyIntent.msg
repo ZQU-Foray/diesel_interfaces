@@ -3,7 +3,8 @@
 # header.stamp 为 ROS 时钟域意图生成时间，header.frame_id 固定 map。
 #
 # 消费边界：
-# - 哨兵视觉后端薄壳：消费 aim_policy / preferred_target_id 做目标选择；
+# - 哨兵视觉后端薄壳：消费常规 aim_policy 目标偏好 / preferred_target_id 做目标选择；
+#   AIM_TURN_TO_HURT_ARMOR 的云台转向由控制链路结合 hurt_armor_hint 执行。
 #   目标发布层没有瞄准/火控输出，不执行 fire_policy / hurt_armor_hint。
 # - 安全门/平台仲裁/火控/云台控制：消费 fire_policy / hurt_armor_hint 等控制建议。
 # - 黑匣子：记录全部字段用于复盘。
