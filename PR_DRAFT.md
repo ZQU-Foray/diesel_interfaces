@@ -1,6 +1,6 @@
 # PR 草案：Phase 2 隔离基线、三包骨架与旧视觉在役退役
 
-> **状态**：本地草案，尚未 push、尚未创建远端 PR。集成成员不执行任何远端写入；仅 Captain 可按授权在 #22 发布评论。推送与创建 PR 须用户再次明确确认。
+> **状态（2026-12-24 收尾更新）**：本文是 2026-12-19 的本地 PR 草案与历史记录；[PR #23](https://github.com/ZQU-Foray/diesel_interfaces/pull/23) 已于 2026-12-20 合入 `dev`（merge `91e061c`；8 个提交、32 个文件；1 APPROVED；CI run 50493665588 四个 job 通过）。原文“尚未 push、尚未创建远端 PR”是 2026-12-19 当时状态，现已过时。2026-12-24 收尾仅做本地提交，不创建新 PR；后续远端操作（推送、评论、建 PR）仍须用户明确确认。
 > **标题**：`chore: 建立 Phase 2 隔离基线、三包骨架与治理文档并移除旧视觉在役文件`
 > **目标分支**：`dev`
 > **源分支**：`feat/interfaces-phase2`（本地，基于 `origin/dev` `448ba545d91d8dc08d6531b22d3290c78dc2f335`）
@@ -19,7 +19,7 @@
 
 ## 提交与变更统计
 
-前 6 个提交构成集成快照 `7c97643`；第 7 个为后续文档补证（本文件所在提交，不自引哈希）。
+前 6 个提交构成集成快照 `7c97643`；第 7 个为后续文档补证 `27e0579`（2026-12-19，不自引哈希）。PR #23 最终还包含第 8 个提交 `1c23d82`（`test: 将 ROS 接口包身份校验接入 colcon 测试门禁`，新增 `tests/test_package_layout.py` 并调整三包测试接入），故 PR 共 8 个提交、32 个文件；下表 1–7 保留 2026-12-19 原记录。
 
 | 顺序 | type | 提交 | 内容 |
 |---|---|---|---|
@@ -31,12 +31,12 @@
 | 6 | `docs` | `7c97643` | 集成快照交付提交：归档 PR 草案与 Phase 2 证据，更新 plan/tree 最终本地状态 |
 | 7 | `docs` | 本文件所在提交（t14 文档补证，不自引哈希） | 更正公告/权限描述，记录两条 #22 评论与集成快照；不改实现 |
 
-相对基线 `448ba54`：5 份文档修改、3 处测试/CI 文件修改、12 项删除、9 个三包文件新增、2 个交付文档新增；无其他文件。第 7 项仅修订文档，不新增文件。提交类型符合组织 Conventional Commits；文档/构建/测试类无贴切 scope 时省略 scope。
+相对基线 `448ba54`：5 份文档修改、3 处测试/CI 文件修改、12 项删除、9 个三包文件新增、2 个交付文档新增，第 8 个提交另新增 `tests/test_package_layout.py`；合计 8 修改 + 12 删除 + 12 新增 = 32 个文件（与 `gh pr view` changedFiles=32 一致）。第 7 项仅修订文档，不新增文件。提交类型符合组织 Conventional Commits；文档/构建/测试类无贴切 scope 时省略 scope。
 
-## 验证（本地；远端 CI 未运行）
+## 验证（2026-12-19 本地验证；当时远端 CI 未运行，最终结果见页首状态）
 
 - `git diff 448ba54..HEAD --check`：exit 0，无输出。
-- `PYTHONDONTWRITEBYTECODE=1 python3 -m pytest tests -q -p no:cacheprovider`：19 passed。
+- `PYTHONDONTWRITEBYTECODE=1 python3 -m pytest tests -q -p no:cacheprovider`：19 passed（2026-12-19 快照；第 8 个提交接入包身份测试后为 22 passed，见 `plan.md` 页首）。
 - PyYAML `safe_load`：`.github/workflows/ci.yml`、`protocol/lower_link.yaml` 均解析成功。
 - `g++ -std=c++17 -Wall -Wextra -Werror -I generated tests/lower_link_test.cpp` 编译并运行：3 项 ok、“全部通过”。
 - ROS 2 Humble：`colcon list` 恰 3 包；`colcon build --symlink-install --packages-select` 三包 → `Summary: 3 packages finished`。
@@ -52,14 +52,14 @@
 
 ## 未完成、待确认与不在本 PR 范围
 
-- **D06**：本分支移除在役文件不等于退役全流程完成；下游确认与组织记录仍待完成，整体保持“退役中/未完成”。
+- **D06**：本分支移除在役文件不等于退役全流程完成；PR #23 的仓内移除早于 E1 要求的下游确认链闭合（平台/装配/裁判等下游未确认），跨仓清理与组织记录仍待完成，整体保持“退役中/未完成”。
 - **#15**：生成器 `--check` 与 CI gen-check 门禁未实现；旧注释未改。
 - **#20**：2027 裁判协议版本、官方消息清单与消费者未确认；`V1.7.0` 仅为旧记录版本；`foray_docs` 同步待办。
 - **候选协议**：`lower_link` 消息表未填、`robolink` 三个待裁决点未决；不批准、不冻结、不迁移字段。
-- **旧分支**：远端 5 条旧线 + 本地 3 条旧线去重为 6 条 + `origin/feat/lower-link-protocol` 残留跟踪引用；负责人待确认，全部保留，不删、不 prune。旧树 `feat/robolink-rebase` 相对 `origin/dev` 独有 29 个提交（`--not --remotes` 28），指定 4 个提交均在。
+- **旧分支**：远端 5 条旧线 + 本地 3 条旧线去重为 6 条 + `origin/feat/lower-link-protocol` 残留跟踪引用；负责人待确认，全部保留，不删、不 prune。旧树 `feat/robolink-rebase` 相对 `origin/dev` 独有 29 个提交（`--not --remotes` 28），指定 4 个提交均在。PR #23 之后新增 `feat/autonomy-intent`（4 提交，无 PR）与 `feat/vision-target-messages`（7 提交，PR #24），不在 D04 旧线清单，不并入旧线处理。
 - **其他仓**：跨仓残留引用仅做只读调查，未修改；扫描局限见 `phase2-evidence.md`。
 - **#22 评论**：公告与收尾评论已由 Captain 按授权发布（链接见上）；仅 Captain 可发 #22 评论，集成成员未直接发表评论。
-- **CI**：须用户再次明确确认后推送并创建 PR，再由远端运行判定；本 PR 草案不预判结果。
+- **CI**：2026-12-19 时待推送后由远端运行判定；最终 [run 50493665588](https://github.com/ZQU-Foray/diesel_interfaces/actions/runs/50493665588) 四个 job 通过（`cxx / lint-c`、`lint-python / lint-python`、`ros2 / build-ros2`、`test-python / test-python`）。
 
 ## Phase 3 移交清单
 
@@ -72,13 +72,14 @@
 - [ ] 完成 D06 下游确认与组织记录
 - [ ] 确认旧分支负责人与处置（PR #7、#15 Issue、残留跟踪引用禁止 prune）
 - [ ] 清理其他仓残留引用
-- [ ] 经用户再次明确确认后，由 Captain/负责人推送分支、创建目标为 `dev` 的 PR、记录 PR 编号与 CI 结果
+- [x] 经用户再次明确确认后，由 Captain/负责人推送分支、创建目标为 `dev` 的 PR、记录 PR 编号与 CI 结果——已完成：[PR #23](https://github.com/ZQU-Foray/diesel_interfaces/pull/23)（2026-12-20 合入 `dev`，merge `91e061c`，8 个提交、32 个文件；CI run 50493665588 四个 job 通过；1 APPROVED）
 
 ## 提交前检查
 
-- [x] 仅本地写入 `/home/ryanz/Projects/diesel_interfaces-phase2`（集成成员）
-- [x] 未 push、未创建远端 PR、未删分支、未 prune、未改写历史、未改其他仓；集成成员未直接发 #22 评论
+- [x] 2026-12-19 仅本地写入 `/home/ryanz/Projects/diesel_interfaces-phase2`（集成成员；历史检查）；2026-12-24 收尾在独立 worktree `/home/ryanz/Projects/diesel_interfaces-closeout` 修订，未动旧树
+- [x] 2026-12-19 当时未 push、未创建远端 PR、未删分支、未 prune、未改写历史、未改其他仓；集成成员未直接发 #22 评论（后续 PR #23 由 Captain/负责人按用户确认推送、创建并合入）
 - [x] #22 公告与收尾评论由 Captain 按授权发布（链接见上）；仅 Captain 可发 #22 评论
 - [x] 旧树与 refs 保全复核通过
-- [ ] 推送 `feat/interfaces-phase2`（须用户再次明确确认；仅 Captain/负责人执行）
-- [ ] 创建 PR → `dev`（须用户再次明确确认；仅 Captain/负责人执行）
+- [x] 推送 `feat/interfaces-phase2`——已完成：[PR #23](https://github.com/ZQU-Foray/diesel_interfaces/pull/23)（2026-12-20 合入 `dev`，merge `91e061c`）
+- [x] 创建 PR → `dev`——已完成：[PR #23](https://github.com/ZQU-Foray/diesel_interfaces/pull/23)；8 个提交、32 个文件；CI run 50493665588 四个 job 通过
+- [x] 2026-12-24 收尾：仅在本地 `docs/phase2-closeout-status` 修订收尾文档，未 push、未评论、未建 PR；远端操作待用户确认
