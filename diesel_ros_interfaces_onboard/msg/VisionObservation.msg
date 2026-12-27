@@ -28,8 +28,9 @@ geometry_msgs/Vector3 normal_camera
 
 bool pose_valid
 bool normal_valid
+# 检测置信度，范围 0..1；无效或未提供时为 0。
 float32 confidence
-# 重投影误差（像素）；无 PnP 时为 0。
+# PnP 重投影误差，单位像素，范围 >= 0；无 PnP 或无效时为 0。
 float32 reprojection_error
 # -1 未编号 / 0..3 局部板号。
 int8 armor_id
