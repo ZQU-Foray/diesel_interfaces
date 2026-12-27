@@ -1,7 +1,6 @@
 # 目录结构说明
 
-> 状态截至 2026-12-24（Phase 2 收尾；`origin/dev` `8f61fae`；Phase 2 分支已通过 PR #23 合入，收尾文档已通过 PR #26 合入；下文集成前证据以 2026-12-19 为界）。
-> 仓根为容器，三包为 D17 目标包名骨架；旧视觉契约按 D02 退出在役，不在本树中保留。
+> 状态截至 2026-12-27（PR #24）：`diesel_ros_interfaces_onboard` 已含按 #21 定稿的视觉目标态势与内部观测四个消息；其余两包仍为骨架；旧视觉契约按 D02 退出在役，不在本树中保留。
 
 ## 目录结构
 
@@ -41,8 +40,7 @@
 │       ├── VisionTarget.msg
 │       ├── VisionTargetArray.msg
 │       ├── VisionObservation.msg
-│       ├── VisionObservationArray.msg
-│       └── AutonomyIntent.msg
+│       └── VisionObservationArray.msg
 ├── diesel_ros_interfaces_robolink/    ROS 2 接口包骨架（robolink 域）
 │   ├── package.xml
 │   ├── CMakeLists.txt
