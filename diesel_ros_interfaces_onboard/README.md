@@ -20,6 +20,8 @@
 - 声明归属：视觉链路涉及的全部消息定义都放在本公共接口仓，包括仅视觉内部使用的逐帧观测。
 - 使用边界：`VisionTargetArray` / `VisionTarget` 生产者视觉后端、消费者决策；
   `VisionObservationArray` / `VisionObservation` 仅用于视觉前端 → 视觉后端，决策不依赖。
+- RMUL 3V3 范围：目标类别只有装甲板，无基地/前哨/能量机关；观测来源只有自车相机，
+  友军共享来源（D11）已移出 2027 范围。
   声明放公共仓不等于所有组必须依赖；依赖此两类的只有视觉前后端的可选 ROS 薄壳。
 - 解耦边界：视觉核心算法包（`diesel_vision_frontend` / `diesel_vision_backend`）不依赖 ROS 或本接口包；
   步兵/重装不构建 ROS 薄壳；哨兵才构建 `*_ros` 薄壳并依赖本接口包。
