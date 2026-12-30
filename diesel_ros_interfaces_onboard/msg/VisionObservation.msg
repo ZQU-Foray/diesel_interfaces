@@ -1,10 +1,12 @@
 # 视觉前端 → 视觉后端的单条逐帧观测（#21 视觉内部使用）。
 # 相机光学坐标系；位置单位 m，法向单位向量；无 PnP 时 pose_valid=false、xyz_camera 全 0。
 
-# 目标类别：RMUL 3V3 只有装甲板，没有基地/前哨/能量机关。
-# 0 UNKNOWN 为 fail-closed；1 ARMOR 为唯一有效目标。
+# 目标类别：按 RMUC 规则保留装甲板/前哨站/基地；能量机关不是当前规则的目标，
+# 不进入契约。0 UNKNOWN 为 fail-closed。
 uint8 TARGET_CLASS_UNKNOWN = 0
 uint8 TARGET_CLASS_ARMOR = 1
+uint8 TARGET_CLASS_OUTPOST = 2
+uint8 TARGET_CLASS_BASE = 3
 
 # 目标类型；ROS 枚举 fail-closed。
 uint8 TARGET_TYPE_UNKNOWN = 0
