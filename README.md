@@ -79,7 +79,7 @@ colcon build --symlink-install \
 
 ### 目标与候选（未冻结）
 
-- **机内公共接口（`onboard` 域）**：`VisionTargetArray` / `VisionTarget` 与 `VisionObservationArray` / `VisionObservation` 已按 #21 定稿并落入 `diesel_ros_interfaces_onboard`；其他候选待 #20/#21 后续评审。字段语义以 #21 结论为准，不在 README 重复字段表。
+- **机内公共接口（`onboard` 域）**：`VisionTargetArray` / `VisionTarget` 与 `VisionObservationArray` / `VisionObservation` 已按 #21 定稿并落入 `diesel_ros_interfaces_onboard`；其他候选待 #20/#21 后续评审。字段语义以 #21 结论为准，不在 README 重复字段表。消息声明放公共仓；使用范围：`VisionTarget*` 跨视觉/决策，`VisionObservation*` 仅视觉前端→后端使用。视觉核心包不依赖本接口包，只有可选哨兵 ROS 薄壳依赖。
 - **RoboLink 相关接口与编解码（`robolink` 域）**：ROS 2 接口规划进入 `diesel_ros_interfaces_robolink`，协议编解码规划进入 `diesel_proto_codec_robolink`；现有 `lower_link` / `robolink` 候选的归位与迁移只作建议，待评审。
 - **裁判系统消息**：2027 赛季采用的裁判协议版本、官方消息清单与各消费者**待 #20 确认**；当前无已批准候选。仓内旧记录版本为 `V1.7.0 (20241225)`（7 条消息）。
 
