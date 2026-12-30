@@ -197,6 +197,18 @@ Rejected:
 
 Source: #22；`foray_docs/interface_contract.md` §14.3/§14.4；`diesel_2027_traceability.md` D02/D06/D11；`foray_docs/AGENTS.md`；2026-12-06 视觉冻结 Decision（历史）。
 
+---
+
+## Decision: 2026-12-20 视觉消息契约落地
+
+Context: #21 经决策侧与视觉侧定稿，视觉目标态势与视觉内部观测需要在 `diesel_ros_interfaces_onboard` 形成可编译消息；旧视觉契约已按 #22 退役。
+
+Decision: 在 onboard 包落地 `VisionTarget` / `VisionTargetArray`（`vision/targets`，QoS(10) reliable VOLATILE，250 ms 时效）与 `VisionObservation` / `VisionObservationArray`（`vision/observations`，SensorDataQoS）；ROS 枚举采用 fail-closed（0 为 UNKNOWN），字段/单位/坐标系/NaN 语义见 #21 定稿与 PR #24。
+
+Reason: 决策与视觉后端需要同一份最小跨仓目标态势；视觉内部前后端也需要稳定的逐帧观测。
+
+Source: #21；PR #24（`feat/vision-target-messages`）；`foray_docs/interface_contract.md`。
+
 ## PR #23：保留 ROS 非零测试门禁
 
 独立 pytest 不会向 colcon 提交结果。两个 ROS 包在 `BUILD_TESTING` 下通过 `ament_cmake_pytest` 各验证自身目录名、清单名、CMake 项目名和构建类型。仓库 pytest 使用同一测试覆盖三个包；纯 CMake 包不引入 ROS 依赖。不豁免 `require-tests`，也不为测试新增消息契约。

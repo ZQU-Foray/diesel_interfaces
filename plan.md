@@ -19,7 +19,8 @@
 
 ### Phase 3 及以后（待评审/待确认）
 
-- [ ] 首个机内公共契约：由 #20/#21 等 RFC 确认真实生产者/消费者、维护者与最小接口后，按 `interface_contract.md` 评审，再进入 `diesel_ros_interfaces_onboard`
+- [x] 首个机内公共契约：按 #21 定稿在 `diesel_ros_interfaces_onboard` 增加 `VisionTargetArray` / `VisionTarget` 与 `VisionObservationArray` / `VisionObservation`（PR #24）
+- [ ] 其余机内公共契约：由 #20/#21/#25 等 RFC 确认后，按 `interface_contract.md` 评审再进入 onboard 包
 - [ ] 填写 `lower_link` 消息表（算法组 + 电控组共同确定）
 - [ ] 评审 `robolink` v0.2 的三个待裁决点（帧层归属/时间戳/消息号分段）
 - [ ] 决定 `lower_link` / `robolink` 候选到 `diesel_proto_codec_robolink` / `diesel_ros_interfaces_robolink` 的归位与迁移（见下方建议）
